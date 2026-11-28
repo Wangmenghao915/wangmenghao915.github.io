@@ -1,5 +1,5 @@
-I am a PhD student at the School of Science, University of Example, advised by [Prof. Advisor One](https://example.com) and [Dr. Advisor Two](https://example.com).
+Hello! I am **Menghao Wang**, currently a senior undergraduate at North China University of Science and Technology and an incoming MPhil student at [The Hong Kong University of Science and Technology (Guangzhou)](https://www.hkust-gz.edu.cn/).
 
-Prior to this, I obtained a BSc degree with First Class Honours in Natural Science from the University of Example.
-
-My current research focuses on investigating the mathematical principles of natural philosophy.
+- 🎓 **Research Experience**: Currently interning at SUAT, supervised by Huimin Li and Lichao Wu
+- 🔬 **Research Interests**: AI Systems & Infrastructure, AI Security
+- 💡 **Research Vision**: Exploring how to build efficient, reliable, and secure AI systems
