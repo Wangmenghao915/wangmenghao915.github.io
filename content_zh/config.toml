@@ -1,19 +1,17 @@
+
 [site]
-title = "刘嘉乐"
-description = "某某大学博士生个人主页。"
-last_updated = "2025年11月18日"
+title = "王梦豪"
+description = "王梦豪的个人学术主页。即将于香港科技大学（广州）攻读哲学硕士学位，目前在 SUAT 实习，研究方向为人工智能基础设施与人工智能安全。"
+last_updated = "2026年11月28日"
 
 [author]
-name = "刘嘉乐"
-title = "博士生"
-institution = "某某大学"
+name = "王梦豪"
+title = "香港科技大学（广州）准 MPhil 研究生"
+institution = "SUAT 实习生"
 
 [social]
-location = "城市，国家"
-location_details = [
-  "理科楼 123 室，",
-  "大学路，城市，国家"
-]
+location = ""
+location_details = []
 
 [[navigation]]
 title = "关于我"
@@ -21,32 +19,14 @@ type = "page"
 target = "about"
 href = "/"
 
-[[navigation]]
-title = "论文"
-type = "page"
-target = "publications"
-href = "/publications"
+# [[navigation]]
+# title = "学术论文"
+# type = "page"
+# target = "publications"
+# href = "/publications"
 
-[[navigation]]
-title = "教学"
-type = "page"
-target = "teaching"
-href = "/teaching"
-
-[[navigation]]
-title = "奖项"
-type = "page"
-target = "awards"
-href = "/awards"
-
-[[navigation]]
-title = "服务"
-type = "page"
-target = "services"
-href = "/services"
-
-[[navigation]]
-title = "简历"
-type = "page"
-target = "cv"
-href = "/cv"
+# [[navigation]]
+# title = "个人简历"
+# type = "page"
+# target = "cv"
+# href = "/cv"
