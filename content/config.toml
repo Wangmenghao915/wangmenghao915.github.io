@@ -1,13 +1,13 @@
 
 [site]
 title = "Wang Menghao"
-description = "Academic homepage of Wang Menghao, an incoming MPhil student at HKUST(GZ) and intern at SUAT. Research interests include AI Infrastructure and AI Security."
+description = "Personal academic homepage of Wang Menghao. Research interests include AI Infrastructure and AI Security."
 favicon = "/favicon.svg"
 last_updated = "November 28, 2026"
 
 [author]
 name = "Wang Menghao"
-title = "Incoming MPhil Student @ HKUST(GZ)"
+title = "Incoming MPhil @ HKUST(GZ)"
 institution = "Intern @ SUAT"
 avatar = "/bio.jpg"
 
@@ -18,7 +18,7 @@ location_url = ""
 location_details = []
 google_scholar = ""
 orcid = ""
-github = ""
+github = "https://github.com/Wangmenghao915"
 linkedin = ""
 
 [features]
@@ -44,14 +44,8 @@ type = "page"
 target = "about"
 href = "/"
 
-# [[navigation]]
-# title = "Publications"
-# type = "page"
-# target = "publications"
-# href = "/publications"
-
-# [[navigation]]
-# title = "CV"
-# type = "page"
-# target = "cv"
-# href = "/cv"
+[[navigation]]
+title = "CV"
+type = "page"
+target = "cv"
+href = "/cv"
