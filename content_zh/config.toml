@@ -1,7 +1,7 @@
 
 [site]
 title = "王梦豪"
-description = "王梦豪的个人学术主页。即将于香港科技大学（广州）攻读哲学硕士学位，目前在 SUAT 实习，研究方向为人工智能基础设施与人工智能安全。"
+description = "王梦豪的个人学术主页，研究方向为人工智能基础设施与人工智能安全。"
 last_updated = "2026年11月28日"
 
 [author]
@@ -19,14 +19,8 @@ type = "page"
 target = "about"
 href = "/"
 
-# [[navigation]]
-# title = "学术论文"
-# type = "page"
-# target = "publications"
-# href = "/publications"
-
-# [[navigation]]
-# title = "个人简历"
-# type = "page"
-# target = "cv"
-# href = "/cv"
+[[navigation]]
+title = "个人简历"
+type = "page"
+target = "cv"
+href = "/cv"
