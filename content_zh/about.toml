@@ -1,3 +1,4 @@
+
 type = "about"
 title = "关于我"
 
@@ -14,14 +15,22 @@ source = "bio.md"
 title = "关于我"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "精选论文"
-filter = "selected"
-limit = 5
+id = "experience"
+type = "markdown"
+source = "experience.md"
+title = "教育与科研经历"
 
-[[sections]]
-id = "news"
-type = "list"
-title = "动态"
-source = "news.toml"
+# 精选论文
+# [[sections]]
+# id = "featured_publications"
+# type = "publications"
+# title = "精选论文"
+# filter = "selected"
+# limit = 5
+
+# 动态
+# [[sections]]
+# id = "news"
+# type = "list"
+# title = "动态"
+# source = "news.toml"
