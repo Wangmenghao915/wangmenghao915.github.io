@@ -1,3 +1,4 @@
+
 type = "about"
 title = "About"
 
@@ -14,15 +15,22 @@ source = "bio.md"
 title = "About Me"
 
 [[sections]]
-id = "featured_publications"
-type = "publications"
-title = "Selected Publications"
-filter = "selected"
-limit = 5
+id = "experience"
+type = "markdown"
+source = "experience.md"
+title = "Education & Research Experience"
 
-[[sections]]
-id = "news"
-type = "list"
-title = "News"
-source = "news.toml"
+# Selected Publications
+# [[sections]]
+# id = "featured_publications"
+# type = "publications"
+# title = "Selected Publications"
+# filter = "selected"
+# limit = 5
 
+# News
+# [[sections]]
+# id = "news"
+# type = "list"
+# title = "News"
+# source = "news.toml"
