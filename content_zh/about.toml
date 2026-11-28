@@ -3,9 +3,8 @@ title = "关于我"
 
 [profile]
 research_interests = [
-  "计算物理",
-  "数学原理",
-  "定理证明"
+  "AI加速、AI芯片（AI Infra）",
+  "人工智能安全、AI芯片可信（AI Security）"
 ]
 
 [[sections]]
