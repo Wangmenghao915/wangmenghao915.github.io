@@ -88,3 +88,10 @@ PATH 查找机制就是：当你输入一个不带路径的命令（如 python3�
 ## Python 开发工具链
 
 ### Python、pip、venv 的区别
+
+| 工具 | 职责 |
+|------|------|
+| `python` / `python3` | 执行 Python 程序 |
+| `pip` | 安装和管理 Python 软件包 |
+| `venv` | 创建隔离的 Python 环境 |
+| `conda` | 管理环境、Python 及其他软件依赖 |
