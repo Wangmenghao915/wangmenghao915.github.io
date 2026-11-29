@@ -13,12 +13,21 @@ institution = "SUAT 实习生"
 location = ""
 location_details = []
 
+# 关于我
 [[navigation]]
 title = "关于我"
 type = "page"
 target = "about"
 href = "/"
 
+# 教育与科研经历
+[[navigation]]
+title = "教育与科研经历"
+type = "page"
+target = "experience"
+href = "/experience"
+
+# 个人简历
 [[navigation]]
 title = "个人简历"
 type = "page"
