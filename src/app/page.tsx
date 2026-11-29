@@ -7,6 +7,7 @@ import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig }
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
 import type { FeedPageConfig } from '@/types/feed';
+import type { SidebarConfig } from '@/types/sidebar';
 import { loadFeed } from '@/lib/feeds';
 
 interface SectionConfig {
@@ -76,6 +77,17 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
 
   const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] }; sections?: SectionConfig[] }>('about', locale);
   const researchInterests = aboutConfig?.profile?.research_interests;
+  const sidebar = getTomlContent<SidebarConfig>('sidebar.toml', locale) ?? undefined;
+  const allPublications = sidebar?.show_snapshot
+    ? parseBibTeX(getBibtexContent('publications.bib', locale), locale)
+    : [];
+  const sidebarStats = {
+    publications: allPublications.length,
+    firstAuthor: allPublications.filter(pub => Boolean(pub.authors[0]?.isHighlighted)).length,
+  };
+  const sidebarNavigation = localeConfig.navigation
+    .filter(item => item.type === 'page')
+    .map(item => item.target);
 
   let pagesToShow: PageData[] = [];
 
@@ -147,6 +159,9 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     features: localeConfig.features,
     enableOnePageMode,
     researchInterests,
+    sidebar,
+    sidebarStats,
+    sidebarNavigation,
     pagesToShow,
   };
 }

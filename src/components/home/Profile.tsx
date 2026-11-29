@@ -1,358 +1,225 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import {
-    EnvelopeIcon,
-    AcademicCapIcon,
-    HeartIcon,
-    MapPinIcon
-} from '@heroicons/react/24/outline';
-import { MapPinIcon as MapPinSolidIcon, EnvelopeIcon as EnvelopeSolidIcon } from '@heroicons/react/24/solid';
-import { HeartIcon as HeartSolidIcon } from '@heroicons/react/24/solid';
-import { Github, Linkedin, Pin } from 'lucide-react';
+  ArrowUpRight, BookOpen, Cpu, FileText, Github, GraduationCap,
+  Heart, Linkedin, Mail, MapPin, ShieldCheck,
+} from 'lucide-react';
 import type { SiteConfig } from '@/lib/config';
-import { useMessages } from '@/lib/i18n/useMessages';
-
-// Custom ORCID icon component
-const OrcidIcon = ({ className }: { className?: string }) => (
-    <svg
-        viewBox="0 0 24 24"
-        fill="currentColor"
-        className={className}
-        xmlns="http://www.w3.org/2000/svg"
-    >
-        <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z" />
-    </svg>
-);
+import type { SidebarConfig, SidebarStats } from '@/types/sidebar';
+import { useLocaleStore } from '@/lib/stores/localeStore';
+import styles from './Profile.module.css';
 
 interface ProfileProps {
-    author: SiteConfig['author'];
-    social: SiteConfig['social'];
-    features: SiteConfig['features'];
-    researchInterests?: string[];
+  author: SiteConfig['author'];
+  social: SiteConfig['social'];
+  features: SiteConfig['features'];
+  researchInterests?: string[];
+  sidebar?: SidebarConfig;
+  stats?: SidebarStats;
+  navigation?: string[];
+  enableOnePageMode?: boolean;
 }
 
-export default function Profile({ author, social, features, researchInterests }: ProfileProps) {
-    const messages = useMessages();
+const groupIcons = {
+  cpu: Cpu,
+  shield: ShieldCheck,
+  book: BookOpen,
+};
 
-    const [hasLiked, setHasLiked] = useState(false);
-    const [showThanks, setShowThanks] = useState(false);
-    const [showAddress, setShowAddress] = useState(false);
-    const [isAddressPinned, setIsAddressPinned] = useState(false);
-    const [showEmail, setShowEmail] = useState(false);
-    const [isEmailPinned, setIsEmailPinned] = useState(false);
-    const [lastClickedTooltip, setLastClickedTooltip] = useState<'email' | 'address' | null>(null);
+function externalUrl(value?: string): string | undefined {
+  const url = value?.trim();
+  return url && /^https?:\/\//i.test(url) ? url : undefined;
+}
 
-    // Check local storage for user's like status
-    useEffect(() => {
-        if (!features.enable_likes) return;
+function OrcidIcon({ size = 15 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="8" cy="7" r=".8" fill="currentColor" stroke="none" />
+      <path d="M8 10v7m4-7v7h2.4a3.5 3.5 0 0 0 0-7H12Z" />
+    </svg>
+  );
+}
 
-        const userHasLiked = localStorage.getItem('jiale-website-user-liked');
-        if (userHasLiked === 'true') {
-            setHasLiked(true);
-        }
-    }, [features.enable_likes]);
+export default function Profile({
+  author, social, features, researchInterests, sidebar, stats,
+  navigation = [], enableOnePageMode = false,
+}: ProfileProps) {
+  const zh = useLocaleStore(state => state.locale).startsWith('zh');
+  const [liked, setLiked] = useState(false);
+  const location = social.location?.trim();
+  const addressDetails = (social.location_details ?? []).filter(line => line.trim());
+  const mapUrl = externalUrl(social.location_url);
+  const hasAddress = Boolean(location || addressDetails.length);
+  const route = (slug: string) => enableOnePageMode ? `/#${slug}` : `/${slug}/`;
+  const groups = sidebar?.research_groups ?? [];
+  const exploring = (sidebar?.currently_exploring ?? []).filter(topic => topic.trim());
 
-    const handleLike = () => {
-        const newLikedState = !hasLiked;
-        setHasLiked(newLikedState);
+  const links = [
+    { label: zh ? '学术邮箱' : 'Email', icon: Mail, href: social.email?.trim() ? `mailto:${social.email.trim()}` : undefined },
+    { label: 'Google Scholar', icon: GraduationCap, href: externalUrl(social.google_scholar) },
+    { label: 'ORCID', icon: OrcidIcon, href: externalUrl(social.orcid) },
+    { label: 'GitHub', icon: Github, href: externalUrl(social.github) },
+    { label: 'LinkedIn', icon: Linkedin, href: externalUrl(social.linkedin) },
+  ].filter(link => Boolean(link.href));
 
-        if (newLikedState) {
-            localStorage.setItem('jiale-website-user-liked', 'true');
-            setShowThanks(true);
-            setTimeout(() => setShowThanks(false), 2000);
-        } else {
-            localStorage.removeItem('jiale-website-user-liked');
-            setShowThanks(false);
-        }
-    };
+  useEffect(() => {
+    if (!features.enable_likes) return;
+    try {
+      setLiked(localStorage.getItem('jiale-website-user-liked') === 'true');
+    } catch { /* storage unavailable */ }
+  }, [features.enable_likes]);
 
-    const socialLinks = [
-        ...(social.email ? [{
-            name: messages.profile.email,
-            href: `mailto:${social.email}`,
-            icon: EnvelopeIcon,
-            isEmail: true,
-        }] : []),
-        ...(social.location || social.location_details ? [{
-            name: messages.profile.location,
-            href: social.location_url || '#',
-            icon: MapPinIcon,
-            isLocation: true,
-        }] : []),
-        ...(social.google_scholar ? [{
-            name: 'Google Scholar',
-            href: social.google_scholar,
-            icon: AcademicCapIcon,
-        }] : []),
-        ...(social.orcid ? [{
-            name: 'ORCID',
-            href: social.orcid,
-            icon: OrcidIcon,
-        }] : []),
-        ...(social.github ? [{
-            name: 'GitHub',
-            href: social.github,
-            icon: Github,
-        }] : []),
-        ...(social.linkedin ? [{
-            name: 'LinkedIn',
-            href: social.linkedin,
-            icon: Linkedin,
-        }] : []),
-    ];
+  function toggleLike() {
+    const next = !liked;
+    setLiked(next);
+    try {
+      if (next) localStorage.setItem('jiale-website-user-liked', 'true');
+      else localStorage.removeItem('jiale-website-user-liked');
+    } catch { /* storage unavailable */ }
+  }
 
-    return (
-        <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="sticky top-8"
-        >
-            {/* Profile Image */}
-            <div className="w-64 h-64 mx-auto mb-6 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
-                <Image
-                    src={author.avatar}
-                    alt={author.name}
-                    width={256}
-                    height={256}
-                    className="w-full h-full object-cover object-[32%_center]"
-                    priority
-                />
+  return (
+    <aside className={styles.profile} aria-label={zh ? '个人学术信息' : 'Academic profile'}>
+      <div className={styles.identity}>
+        {author.avatar && (
+          <div className={styles.avatar}>
+            <Image
+              src={author.avatar}
+              alt={author.name}
+              width={256}
+              height={256}
+              className={styles.avatarImage}
+              priority
+            />
+          </div>
+        )}
+        <h1 className={styles.name}>{author.name}</h1>
+        {sidebar?.alternate_name && <p className={styles.alternateName}>{sidebar.alternate_name}</p>}
+        <p className={styles.position}>{author.title}</p>
+        <p className={styles.institution}>{author.institution}</p>
+
+        {hasAddress && (
+          <div className={styles.location}>
+            <MapPin size={15} aria-hidden="true" />
+            <div>
+              {mapUrl
+                ? <a href={mapUrl} target="_blank" rel="noopener noreferrer">{location || addressDetails[0]}</a>
+                : <span>{location || addressDetails[0]}</span>}
+              {addressDetails.slice(location ? 0 : 1).map((line, index) => (
+                <p key={index}>{line}</p>
+              ))}
             </div>
+          </div>
+        )}
+      </div>
 
-            {/* Name and Title */}
-            <div className="text-center mb-6">
-                <h1 className="text-3xl font-serif font-bold text-primary mb-2">
-                    {author.name}
-                </h1>
-                <p className="text-lg text-accent font-medium mb-1">
-                    {author.title}
-                </p>
-                <p className="text-neutral-600 mb-2">
-                    {author.institution}
-                </p>
-            </div>
-
-            {/* Contact Links */}
-            <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-6 relative px-2">
-                {socialLinks.map((link) => {
-                    const IconComponent = link.icon;
-                    if (link.isLocation) {
-                        return (
-                            <div key={link.name} className="relative">
-                                <button
-                                    onMouseEnter={() => {
-                                        if (!isAddressPinned) setShowAddress(true);
-                                        setLastClickedTooltip('address');
-                                    }}
-                                    onMouseLeave={() => !isAddressPinned && setShowAddress(false)}
-                                    onClick={() => {
-                                        setIsAddressPinned(!isAddressPinned);
-                                        setShowAddress(!isAddressPinned);
-                                        setLastClickedTooltip('address');
-                                    }}
-                                    className={`p-2 sm:p-2 transition-colors duration-200 ${isAddressPinned
-                                        ? 'text-accent'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-accent'
-                                        }`}
-                                    aria-label={link.name}
-                                >
-                                    {isAddressPinned ? (
-                                        <MapPinSolidIcon className="h-5 w-5" />
-                                    ) : (
-                                        <MapPinIcon className="h-5 w-5" />
-                                    )}
-                                </button>
-
-                                {/* Address tooltip */}
-                                <AnimatePresence>
-                                    {(showAddress || isAddressPinned) && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                            animate={{ opacity: 1, y: -10, scale: 1 }}
-                                            exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                            className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-neutral-800 text-white px-4 py-3 rounded-lg text-sm font-medium shadow-lg max-w-[calc(100vw-2rem)] sm:max-w-none sm:whitespace-nowrap ${lastClickedTooltip === 'address' ? 'z-20' : 'z-10'
-                                                }`}
-                                            onMouseEnter={() => {
-                                                if (!isAddressPinned) setShowAddress(true);
-                                                setLastClickedTooltip('address');
-                                            }}
-                                            onMouseLeave={() => !isAddressPinned && setShowAddress(false)}
-                                        >
-                                            <div className="text-center">
-                                                <div className="flex items-center justify-center space-x-2 mb-1">
-                                                    <p className="font-semibold">{messages.profile.workAddress}</p>
-                                                    {!isAddressPinned && (
-                                                        <div className="flex items-center space-x-0.5 text-xs text-neutral-400 opacity-60">
-                                                            <Pin className="h-2.5 w-2.5" />
-                                                            <span className="hidden sm:inline">{messages.profile.click}</span>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                {social.location_details?.map((line, i) => (
-                                                    <p key={i} className="break-words">{line}</p>
-                                                ))}
-                                                <div className="mt-2 flex flex-col space-y-2 sm:flex-row sm:space-y-0 sm:space-x-2 justify-center">
-                                                    {social.location_url && (
-                                                        <a
-                                                            href={social.location_url}
-                                                            target="_blank"
-                                                            rel="noopener noreferrer"
-                                                            className="inline-flex items-center justify-center space-x-2 bg-accent hover:bg-accent-dark text-white px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200 w-full sm:w-auto"
-                                                        >
-                                                            <MapPinIcon className="h-4 w-4" />
-                                                            <span>{messages.profile.googleMap}</span>
-                                                        </a>
-                                                    )}
-                                                </div>
-
-                                            </div>
-                                            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-neutral-800"></div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        );
-                    }
-                    if (link.isEmail) {
-                        return (
-                            <div key={link.name} className="relative">
-                                <button
-                                    onMouseEnter={() => {
-                                        if (!isEmailPinned) setShowEmail(true);
-                                        setLastClickedTooltip('email');
-                                    }}
-                                    onMouseLeave={() => !isEmailPinned && setShowEmail(false)}
-                                    onClick={() => {
-                                        setIsEmailPinned(!isEmailPinned);
-                                        setShowEmail(!isEmailPinned);
-                                        setLastClickedTooltip('email');
-                                    }}
-                                    className={`p-2 sm:p-2 transition-colors duration-200 ${isEmailPinned
-                                        ? 'text-accent'
-                                        : 'text-neutral-600 dark:text-neutral-400 hover:text-accent'
-                                        }`}
-                                    aria-label={link.name}
-                                >
-                                    {isEmailPinned ? (
-                                        <EnvelopeSolidIcon className="h-5 w-5" />
-                                    ) : (
-                                        <EnvelopeIcon className="h-5 w-5" />
-                                    )}
-                                </button>
-
-                                {/* Email tooltip */}
-                                <AnimatePresence>
-                                    {(showEmail || isEmailPinned) && (
-                                        <motion.div
-                                            initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                            animate={{ opacity: 1, y: -10, scale: 1 }}
-                                            exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                            className={`absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-neutral-800 text-white px-4 py-3 rounded-lg text-sm font-medium shadow-lg max-w-[calc(100vw-2rem)] sm:max-w-none sm:whitespace-nowrap ${lastClickedTooltip === 'email' ? 'z-20' : 'z-10'
-                                                }`}
-                                            onMouseEnter={() => {
-                                                if (!isEmailPinned) setShowEmail(true);
-                                                setLastClickedTooltip('email');
-                                            }}
-                                            onMouseLeave={() => !isEmailPinned && setShowEmail(false)}
-                                        >
-                                            <div className="text-center">
-                                                <div className="flex items-center justify-center space-x-2 mb-1">
-                                                    <p className="font-semibold">{messages.profile.email}</p>
-                                                    {!isEmailPinned && (
-                                                        <div className="flex items-center space-x-0.5 text-xs text-neutral-400 opacity-60">
-                                                            <Pin className="h-2.5 w-2.5" />
-                                                            <span className="hidden sm:inline">{messages.profile.click}</span>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                <p className="break-words">{social.email?.replace('@', ' (at) ')}</p>
-                                                <div className="mt-2">
-                                                    <a
-                                                        href={link.href}
-                                                        className="inline-flex items-center justify-center space-x-2 bg-accent hover:bg-accent-dark text-white px-3 py-1 rounded-md text-xs font-medium transition-colors duration-200 w-full sm:w-auto"
-                                                    >
-                                                        <EnvelopeIcon className="h-4 w-4" />
-                                                        <span className="sm:hidden">{messages.profile.send}</span>
-                                                        <span className="hidden sm:inline">{messages.profile.sendEmail}</span>
-                                                    </a>
-                                                </div>
-                                            </div>
-                                            <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-neutral-800"></div>
-                                        </motion.div>
-                                    )}
-                                </AnimatePresence>
-                            </div>
-                        );
-                    }
-                    return (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="p-2 sm:p-2 text-neutral-600 dark:text-neutral-400 hover:text-accent transition-colors duration-200"
-                            aria-label={link.name}
-                        >
-                            <IconComponent className="h-5 w-5" />
-                        </a>
-                    );
-                })}
-            </div>
-
-            {/* Research Interests */}
-            {researchInterests && researchInterests.length > 0 && (
-                <div className="bg-neutral-100 dark:bg-neutral-800 rounded-lg p-4 mb-6 hover:shadow-lg transition-all duration-200 hover:scale-[1.02]">
-                    <h3 className="font-semibold text-primary mb-3">{messages.profile.researchInterests}</h3>
-                    <div className="space-y-2 text-sm text-neutral-700 dark:text-neutral-500">
-                        {researchInterests.map((interest, index) => (
-                            <div key={index}>{interest}</div>
-                        ))}
-                    </div>
-                </div>
+      {(links.length > 0 || navigation.includes('cv')) && (
+        <section className={styles.section}>
+          <h2 className={styles.heading}>{zh ? '学术链接' : 'Academic Links'}</h2>
+          <div className={styles.links}>
+            {links.map(({ label, icon: Icon, href }) => (
+              <a key={label} href={href} className={styles.link}
+                target={href?.startsWith('mailto:') ? undefined : '_blank'}
+                rel={href?.startsWith('mailto:') ? undefined : 'noopener noreferrer'}>
+                <Icon size={15} />
+                <span>{label}</span>
+                <ArrowUpRight size={13} className={styles.linkArrow} aria-hidden="true" />
+              </a>
+            ))}
+            {navigation.includes('cv') && (
+              <Link href={route('cv')} className={styles.link}>
+                <FileText size={15} aria-hidden="true" />
+                <span>{zh ? '个人简历' : 'Curriculum Vitae'}</span>
+                <ArrowUpRight size={13} className={styles.linkArrow} aria-hidden="true" />
+              </Link>
             )}
+          </div>
+        </section>
+      )}
 
-            {/* Like Button */}
-            {features.enable_likes && (
-                <div className="flex justify-center">
-                    <div className="relative">
-                        <motion.button
-                            onClick={handleLike}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className={`flex items-center space-x-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 ${hasLiked
-                                ? 'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400'
-                                : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-500 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 cursor-pointer'
-                                }`}
-                        >
-                            {hasLiked ? (
-                                <HeartSolidIcon className="h-4 w-4" />
-                            ) : (
-                                <HeartIcon className="h-4 w-4" />
-                            )}
-                            <span>{hasLiked ? messages.profile.liked : messages.profile.like}</span>
-                        </motion.button>
+      {(groups.length > 0 || Boolean(researchInterests?.length)) && (
+        <section className={styles.section}>
+          <h2 className={styles.heading}>{zh ? '研究兴趣' : 'Research Interests'}</h2>
+          {groups.length > 0 ? (
+            <div className={styles.groups}>
+              {groups.map((group, index) => {
+                const Icon = groupIcons[group.icon ?? 'book'] ?? BookOpen;
+                return (
+                  <div className={styles.group} key={index}>
+                    <h3 className={styles.groupTitle}>
+                      <Icon size={17} strokeWidth={1.7} aria-hidden="true" />
+                      <span>{group.title}</span>
+                    </h3>
+                    <ul className={styles.topics}>
+                      {group.topics.map((topic, i) => <li key={i}>{topic}</li>)}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <ul className={styles.simpleInterests}>
+              {researchInterests?.map((interest, index) => <li key={index}>{interest}</li>)}
+            </ul>
+          )}
+        </section>
+      )}
 
-                        {/* Thanks bubble */}
-                        <AnimatePresence>
-                            {showThanks && (
-                                <motion.div
-                                    initial={{ opacity: 0, y: 10, scale: 0.8 }}
-                                    animate={{ opacity: 1, y: -10, scale: 1 }}
-                                    exit={{ opacity: 0, y: -20, scale: 0.8 }}
-                                    className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-full bg-accent text-white px-4 py-2 rounded-lg text-sm font-medium shadow-lg whitespace-nowrap"
-                                >
-                                    {messages.profile.thanks} 😊
-                                    <div className="absolute top-full left-1/2 transform -translate-x-1/2 w-0 h-0 border-l-4 border-r-4 border-t-4 border-transparent border-t-accent"></div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
-                    </div>
-                </div>
-            )}
-        </motion.div>
-    );
+      {exploring.length > 0 && (
+        <section className={styles.section}>
+          <h2 className={styles.heading}>{zh ? '近期探索' : 'Currently Exploring'}</h2>
+          <ul className={styles.exploring}>
+            {exploring.map((topic, index) => <li key={index}>{topic}</li>)}
+          </ul>
+          {navigation.includes('notes') && (
+            <Link href={route('notes')} className={styles.moreLink}>
+              {zh ? '学习笔记与发现' : 'Learning notes & discoveries'}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+        </section>
+      )}
+
+      {sidebar?.show_snapshot && stats && (
+        <section className={styles.section}>
+          <h2 className={styles.heading}>{zh ? '学术成果概览' : 'Academic Snapshot'}</h2>
+          <dl className={styles.stats}>
+            <div>
+              <dt>{zh ? '学术论文' : 'Publications'}</dt>
+              <dd>{stats.publications}</dd>
+            </div>
+            <div>
+              <dt>{zh ? '第一作者论文' : 'First-author papers'}</dt>
+              <dd>{stats.firstAuthor}</dd>
+            </div>
+          </dl>
+          {navigation.includes('publications') && (
+            <Link href={route('publications')} className={styles.moreLink}>
+              {zh ? '查看学术成果' : 'View publications'}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </Link>
+          )}
+        </section>
+      )}
+
+      {sidebar?.motto?.trim() && (
+        <section className={styles.section}>
+          <h2 className={styles.heading}>{zh ? '研究愿景' : 'Research Vision'}</h2>
+          <p className={styles.motto}>{sidebar.motto}</p>
+        </section>
+      )}
+
+      {features.enable_likes && (
+        <button type="button" className={styles.like} onClick={toggleLike} aria-pressed={liked}>
+          <Heart size={16} fill={liked ? 'currentColor' : 'none'} aria-hidden="true" />
+          {liked ? (zh ? '已点赞' : 'Liked') : (zh ? '点赞' : 'Like')}
+        </button>
+      )}
+    </aside>
+  );
 }

@@ -1,0 +1,28 @@
+# 中文侧栏配置：研究兴趣、近期探索和研究愿景。
+alternate_name = "Menghao Wang"
+show_snapshot = true
+motto = "探索高效计算与可信智能的交汇之处。"
+
+currently_exploring = [
+  "脉动阵列体系结构",
+  "基于 FPGA 的矩阵乘法加速",
+  "AI 硬件可信"
+]
+
+[[research_groups]]
+title = "人工智能系统与基础设施"
+icon = "cpu"
+topics = [
+  "AI 加速器",
+  "计算机体系结构",
+  "FPGA 与硬件设计"
+]
+
+[[research_groups]]
+title = "人工智能安全与可信"
+icon = "shield"
+topics = [
+  "大语言模型安全与越狱",
+  "模糊测试",
+  "AI 硬件安全"
+]

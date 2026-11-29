@@ -1,0 +1,29 @@
+# Personal sidebar. Edit this file to update English research interests,
+# current learning topics and the research motto.
+alternate_name = "王梦豪"
+show_snapshot = true
+motto = "Exploring the intersection of efficient computing and trustworthy intelligence."
+
+currently_exploring = [
+  "Systolic array architectures",
+  "FPGA-based matrix multiplication",
+  "Trustworthy AI hardware"
+]
+
+[[research_groups]]
+title = "AI Systems & Infrastructure"
+icon = "cpu"
+topics = [
+  "AI accelerators",
+  "Computer architecture",
+  "FPGA & hardware design"
+]
+
+[[research_groups]]
+title = "AI Security & Trustworthiness"
+icon = "shield"
+topics = [
+  "LLM security & jailbreaks",
+  "Fuzz testing",
+  "AI hardware security"
+]

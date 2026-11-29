@@ -13,6 +13,7 @@ import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/p
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
 import type { FeedPageConfig } from '@/types/feed';
+import type { SidebarConfig, SidebarStats } from '@/types/sidebar';
 import EditorialFeed from '@/components/feeds/EditorialFeed';
 
 interface SectionConfig {
@@ -41,6 +42,9 @@ export interface HomePageLocaleData {
   features: SiteConfig['features'];
   enableOnePageMode?: boolean;
   researchInterests?: string[];
+  sidebar?: SidebarConfig;
+  sidebarStats?: SidebarStats;
+  sidebarNavigation?: string[];
   pagesToShow: PageData[];
 }
 
@@ -67,6 +71,10 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
             social={data.social}
             features={data.features}
             researchInterests={data.researchInterests}
+            sidebar={data.sidebar}
+            stats={data.sidebarStats}
+            navigation={data.sidebarNavigation}
+            enableOnePageMode={data.enableOnePageMode}
           />
         </div>
 
