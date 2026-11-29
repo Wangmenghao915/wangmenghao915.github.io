@@ -34,6 +34,13 @@ type = "page"
 target = "news"
 href = "/news"
 
+# 学术论文
+[[navigation]]
+title = "学术论文"
+type = "page"
+target = "publications"
+href = "/publications"
+
 # 笔记
 [[navigation]]
 title = "笔记"

@@ -22,6 +22,12 @@ title = "Recent News"
 limit = 6
 
 [[sections]]
+id = "publications"
+type = "publications"
+title = "Publications"
+limit = 5
+
+[[sections]]
 id = "notes"
 type = "feed"
 source = "notes.toml"

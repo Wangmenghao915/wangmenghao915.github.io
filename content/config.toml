@@ -59,6 +59,13 @@ type = "page"
 target = "news"
 href = "/news"
 
+# Publications
+[[navigation]]
+title = "Publications"
+type = "page"
+target = "publications"
+href = "/publications"
+
 # Notes
 [[navigation]]
 title = "Notes"
