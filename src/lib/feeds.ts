@@ -1,7 +1,8 @@
 import { getTomlContent, getMarkdownContent } from '@/lib/content';
 import type { FeedPageConfig } from '@/types/feed';
+import { loadLearningLibrary } from '@/lib/learning';
 
-export function loadFeed(filename: string, locale?: string): FeedPageConfig | null {
+export function loadFeed(filename: string, locale?: string, options?: { learningPreview?: boolean }): FeedPageConfig | null {
   const config = getTomlContent<FeedPageConfig>(filename, locale);
   if (!config || config.type !== 'feed' || !['news', 'notes', 'awards'].includes(config.kind)) {
     return null;
@@ -20,5 +21,8 @@ export function loadFeed(filename: string, locale?: string): FeedPageConfig | nu
     }))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 
-  return { ...config, items };
+  const learning = config.kind === 'notes'
+    ? loadLearningLibrary(locale, !options?.learningPreview)
+    : undefined;
+  return { ...config, items, ...(learning ? { learning } : {}) };
 }

@@ -55,7 +55,7 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
         };
       }
       case 'feed': {
-        const feed = section.source ? loadFeed(section.source, locale) : null;
+        const feed = section.source ? loadFeed(section.source, locale, { learningPreview: true }) : null;
         return { ...section, feed: feed ?? undefined };
       }
       case 'list': {

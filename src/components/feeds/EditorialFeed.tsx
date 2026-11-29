@@ -5,6 +5,7 @@ import ReactMarkdown from 'react-markdown';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import type { FeedPageConfig, FeedItem } from '@/types/feed';
+import LearningNotes, { LearningPreview } from '@/components/learning/LearningNotes';
 
 const labels: Record<string, [string, string]> = {
   paper: ['Paper', '论文'],
@@ -77,6 +78,7 @@ export default function EditorialFeed({ config, title, limit, preview = false, e
     ? allItems.filter(item => item.featured === true)
     : allItems;
   const items = preview ? previewItems.slice(0, limit ?? 5) : allItems;
+  const hasLearning = config.kind === 'notes' && Boolean(config.learning?.tracks.length);
   const Heading = preview || embedded ? 'h2' : 'h1';
   const archiveLabel = config.kind === 'news' ? (zh ? '全部动态' : 'All news')
     : config.kind === 'notes' ? (zh ? '全部笔记' : 'All notes')
@@ -95,8 +97,20 @@ export default function EditorialFeed({ config, title, limit, preview = false, e
 
       {!preview && config.description && <p className="feed-description">{config.description}</p>}
 
+      {hasLearning && config.learning && (
+        preview
+          ? <LearningPreview library={config.learning} zh={zh} />
+          : <LearningNotes library={config.learning} zh={zh} />
+      )}
+
+      {!preview && hasLearning && items.length > 0 && (
+        <h2 className="font-serif text-xl font-bold text-primary mt-10 mb-2">
+          {zh ? '其他笔记与发现' : 'Other Notes & Discoveries'}
+        </h2>
+      )}
+
       {items.length === 0 ? (
-        <p className="feed-empty">{config.empty ?? (zh ? '暂无内容。' : 'No entries yet.')}</p>
+        hasLearning ? null : <p className="feed-empty">{config.empty ?? (zh ? '暂无内容。' : 'No entries yet.')}</p>
       ) : (
         <div className="feed-list">
           {items.map((item, index) => {

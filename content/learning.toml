@@ -1,0 +1,29 @@
+# Learning Notes / 分层学习知识库
+# Add a track or a module below to expand the library.
+# Files inside each configured directory are discovered at build time.
+# Optional [[tracks.modules.entries]] supplies bilingual metadata.
+repository_url = "https://github.com/Wangmenghao915/wangmenghao915.github.io"
+branch = "main"
+
+[[tracks]]
+id = "ai-infra"
+title = "AI Infrastructure"
+title_zh = "AI 基础设施"
+description = "A progressive study of the systems, software, and hardware that support efficient AI computing."
+description_zh = "围绕高效 AI 计算所需的系统、软件和硬件开展持续学习。"
+
+[[tracks.modules]]
+id = "programming-foundations"
+title = "Infra Programming Foundations"
+title_zh = "Infra 编程基础"
+description = "Programming languages, development environments, and hands-on systems engineering."
+description_zh = "编程语言、开发环境与系统工程实践。"
+directory = "notes/learning/ai-infra/programming-foundations"
+
+[[tracks.modules.entries]]
+path = "01-development-landscape.md"
+title = "The AI Infra Development Landscape"
+title_zh = "Infra 的开发全景"
+summary = "Core AI infrastructure engineering questions and the roles of Shell, Python, and C/C++ in development and systems programming."
+summary_zh = "从 AI Infra 工程师关注的系统问题出发，梳理 Shell、Python 与 C/C++ 的分工及高性能系统开发思路。"
+language = "zh"

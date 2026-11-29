@@ -1,3 +1,5 @@
+import type { LearningLibrary } from './learning';
+
 export type FeedKind = 'news' | 'notes' | 'awards';
 
 export interface FeedItem {
@@ -21,4 +23,5 @@ export interface FeedPageConfig {
   description?: string;
   empty?: string;
   items?: FeedItem[];
+  learning?: LearningLibrary;
 }

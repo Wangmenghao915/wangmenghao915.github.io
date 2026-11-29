@@ -1,0 +1,273 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import ReactMarkdown from 'react-markdown';
+import {
+  ArrowUpRight, BookOpen, ChevronRight, Download,
+  FileCode, FileText, FolderOpen, Search,
+} from 'lucide-react';
+import type { LearningFile, LearningLibrary, LearningModule, LearningTrack } from '@/types/learning';
+import styles from './LearningNotes.module.css';
+
+interface Props {
+  library: LearningLibrary;
+  zh: boolean;
+}
+
+function formatCounts(files: LearningFile[], zh: boolean) {
+  const notes = files.filter(file => file.kind === 'markdown').length;
+  const sources = files.length - notes;
+  const parts: string[] = [];
+  if (notes) parts.push(zh ? `${notes} 篇笔记` : `${notes} ${notes === 1 ? 'note' : 'notes'}`);
+  if (sources) parts.push(zh ? `${sources} 个源文件` : `${sources} source ${sources === 1 ? 'file' : 'files'}`);
+  return parts.join(' · ');
+}
+
+function FileIcon({ file, size = 15 }: { file: LearningFile; size?: number }) {
+  return file.kind === 'markdown'
+    ? <FileText size={size} strokeWidth={1.65} aria-hidden="true" />
+    : <FileCode size={size} strokeWidth={1.65} aria-hidden="true" />;
+}
+
+function groupByDirectory(files: LearningFile[]) {
+  const groups = new Map<string, LearningFile[]>();
+  for (const file of files) {
+    const directory = file.path.split('/').slice(0, -1).join('/');
+    const list = groups.get(directory) ?? [];
+    list.push(file);
+    groups.set(directory, list);
+  }
+  return [...groups.entries()];
+}
+
+function fileSize(size: number) {
+  return size < 1024 ? `${size} B` : `${(size / 1024).toFixed(1)} KB`;
+}
+
+function downloadFile(file: LearningFile) {
+  if (file.body === undefined) return;
+  const blob = new Blob([file.body], { type: 'text/plain;charset=utf-8' });
+  const href = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = href;
+  link.download = file.path.split('/').pop() || 'note.txt';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+}
+
+function relativeFile(href: string | undefined, file: LearningFile, module: LearningModule) {
+  if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) return undefined;
+  try {
+    const base = `https://learning.invalid/${file.path.split('/').map(encodeURIComponent).join('/')}`;
+    const resolved = new URL(href, base);
+    const relative = decodeURIComponent(resolved.pathname.slice(1));
+    if (resolved.origin !== 'https://learning.invalid') return undefined;
+    return module.files.find(candidate => candidate.path === relative);
+  } catch {
+    return undefined;
+  }
+}
+
+function stripOpeningTitle(body: string) {
+  // The reader already presents the note's title. The stored .md is unchanged.
+  return body.replace(/^\uFEFF?[ \t]*#[ \t]+[^\r\n]+(?:\r?\n|$)/, '').trimStart();
+}
+
+export function LearningPreview({ library, zh }: Props) {
+  const modules = library.tracks.flatMap(track =>
+    track.modules.map(module => ({ track, module })));
+  return (
+    <div className={styles.preview}>
+      <div className={styles.previewLabel}>
+        <BookOpen size={15} aria-hidden="true" />
+        <span>{zh ? '学习笔记' : 'Learning Notes'}</span>
+      </div>
+      {modules.slice(0, 3).map(({ track, module }) => {
+        const notes = module.files.filter(file => file.kind === 'markdown');
+        const visible = (notes.length ? notes : module.files).slice(0, 2);
+        return (
+          <div className={styles.previewModule} key={`${track.id}/${module.id}`}>
+            <div className={styles.previewMeta}>
+              <span>{track.title}</span>
+              <span className={styles.previewCount}>{formatCounts(module.files, zh)}</span>
+            </div>
+            <h3>{module.title}</h3>
+            {module.description && <p className={styles.moduleDescription}>{module.description}</p>}
+            {visible.map(file => (
+              <Link key={file.id} href={`/notes/#${file.id}`} className={styles.previewLink}>
+                <FileIcon file={file} />
+                <span>{file.title}</span>
+                <ArrowUpRight size={13} className={styles.previewArrow} aria-hidden="true" />
+              </Link>
+            ))}
+          </div>
+        );
+      })}
+      <Link href="/notes/#learning-notes" className={styles.libraryLink}>
+        {zh ? '浏览学习知识库' : 'Browse the learning library'}
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </Link>
+    </div>
+  );
+}
+
+type ReaderEntry = { track: LearningTrack; module: LearningModule; file: LearningFile };
+
+export default function LearningNotes({ library, zh }: Props) {
+  const entries = useMemo<ReaderEntry[]>(() => library.tracks.flatMap(track =>
+    track.modules.flatMap(module => module.files.map(file => ({ track, module, file })))), [library]);
+  const [activeId, setActiveId] = useState('');
+  const [query, setQuery] = useState('');
+  const active = entries.find(entry => entry.file.id === activeId) ?? entries[0];
+
+  useEffect(() => {
+    function syncHash() {
+      const id = window.location.hash.slice(1);
+      if (entries.some(entry => entry.file.id === id)) setActiveId(id);
+      else if (!id || id === 'learning-notes') setActiveId('');
+    }
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
+  }, [entries]);
+
+  // Direct links from the homepage also scroll correctly after client rendering.
+  useEffect(() => {
+    if (active && window.location.hash === `#${active.file.id}`) {
+      document.getElementById(active.file.id)?.scrollIntoView({ block: 'start' });
+    }
+  }, [active]);
+
+  if (!active) return null;
+
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  function matches(track: LearningTrack, module: LearningModule, file: LearningFile) {
+    const haystack = [track.title, module.title, file.title, file.path, file.summary].filter(Boolean).join(' ').toLowerCase();
+    return terms.every(term => haystack.includes(term));
+  }
+  const filtered = library.tracks.map(track => ({
+    ...track,
+    modules: track.modules.map(module => ({
+      ...module, files: module.files.filter(file => matches(track, module, file)),
+    })).filter(module => module.files.length),
+  })).filter(track => track.modules.length);
+
+  const { file, module, track } = active;
+  return (
+    <section className={styles.library} id="learning-notes" aria-label={zh ? '学习笔记' : 'Learning Notes'}>
+      <div className={styles.libraryHeader}>
+        <h2>{zh ? '学习笔记' : 'Learning Notes'}</h2>
+        <p>{zh ? '分层组织的学习记录、技术笔记与工程实践。' : 'A structured record of learning, technical notes, and engineering practice.'}</p>
+      </div>
+      <div className={styles.layout}>
+        <nav className={styles.index} aria-label={zh ? '学习目录' : 'Learning index'}>
+          <div className={styles.indexHeading}>
+            <BookOpen size={15} aria-hidden="true" />
+            <span>{zh ? '学习目录' : 'Learning index'}</span>
+          </div>
+          <label className={styles.search}>
+            <Search size={15} aria-hidden="true" />
+            <input value={query} onChange={event => setQuery(event.target.value)}
+              aria-label={zh ? '检索笔记或文件' : 'Search notes or files'}
+              placeholder={zh ? '检索笔记…' : 'Find a note…'} />
+          </label>
+          {filtered.map(t => (
+            <div key={t.id} className={styles.track}>
+              <h3>{t.title}</h3>
+              {t.modules.map(m => (
+                <details key={m.id} className={styles.module} open>
+                  <summary>
+                    <FolderOpen size={16} aria-hidden="true" />
+                    <span>{m.title}</span>
+                    <ChevronRight size={13} className={styles.chevron} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.moduleCount}>{formatCounts(m.files, zh)}</div>
+                  {groupByDirectory(m.files).map(([directory, files]) => (
+                    <div key={directory} className={styles.fileGroup}>
+                      {directory && (
+                        <div className={styles.folderLabel}>
+                          <FolderOpen size={13} aria-hidden="true" />
+                          <span>{directory}</span>
+                        </div>
+                      )}
+                      {files.map(f => (
+                        <a key={f.id} href={`#${f.id}`}
+                          className={`${styles.fileLink} ${f.id === file.id ? styles.active : ''}`}
+                          aria-current={f.id === file.id ? 'location' : undefined}
+                          onClick={() => setActiveId(f.id)}>
+                          <FileIcon file={f} size={14} />
+                          <span>{f.title}</span>
+                        </a>
+                      ))}
+                    </div>
+                  ))}
+                </details>
+              ))}
+            </div>
+          ))}
+          {!filtered.length && <p className={styles.noResults}>{zh ? '没有匹配的笔记。' : 'No matching files.'}</p>}
+          <p className={styles.indexFooter}>{formatCounts(entries.map(entry => entry.file), zh)}</p>
+        </nav>
+
+        <article className={styles.reader} id={file.id}>
+          <div className={styles.breadcrumb}>
+            <span>{track.title}</span>
+            <ChevronRight size={12} aria-hidden="true" />
+            <span>{module.title}</span>
+          </div>
+          <div className={styles.readerMeta}>
+            <span>{file.kind === 'markdown' ? (zh ? '学习笔记' : 'LEARNING NOTE') : (zh ? '工程源文件' : 'SOURCE FILE')}</span>
+            {file.language === 'zh' && !zh && <span>Chinese original</span>}
+            {file.language === 'en' && zh && <span>英文原文</span>}
+            <span>{fileSize(file.size)}</span>
+          </div>
+          <h3 className={styles.readerTitle}>{file.title}</h3>
+          {file.summary && <p className={styles.readerSummary}>{file.summary}</p>}
+          <div className={styles.readerActions}>
+            {file.sourceUrl && (
+              <a href={file.sourceUrl} target="_blank" rel="noopener noreferrer">
+                {zh ? 'GitHub 源文件' : 'View on GitHub'}<ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            )}
+            {file.body !== undefined && (
+              <button type="button" onClick={() => downloadFile(file)}>
+                <Download size={14} aria-hidden="true" />{zh ? '下载原文件' : 'Download source'}
+              </button>
+            )}
+          </div>
+
+          {file.body === undefined ? (
+            <p className={styles.largeFile}>{zh
+              ? '此文件暂不提供站内预览，请通过 GitHub 查看或下载原文件。'
+              : 'An inline preview is unavailable for this file. View or download the original on GitHub.'}</p>
+          ) : file.kind === 'markdown' ? (
+            <div className={styles.markdown}>
+              <ReactMarkdown components={{
+                h1: ({ children }) => <h2>{children}</h2>,
+                h2: ({ children }) => <h3>{children}</h3>,
+                a: ({ href, children }) => {
+                  const target = relativeFile(href, file, module);
+                  return target
+                    ? <a href={`#${target.id}`} onClick={() => setActiveId(target.id)}>{children}</a>
+                    : <a href={href}>{children}</a>;
+                },
+              }}>{stripOpeningTitle(file.body)}</ReactMarkdown>
+            </div>
+          ) : (
+            <div className={styles.codeFile}>
+              <div className={styles.codeFilename}><FileCode size={15} aria-hidden="true" />{file.path}</div>
+              <pre><code>{file.body}</code></pre>
+            </div>
+          )}
+        </article>
+      </div>
+    </section>
+  );
+}
