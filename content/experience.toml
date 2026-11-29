@@ -19,15 +19,15 @@ content = "School of Artificial Intelligence."
 tags = ["Education", "Undergraduate"]
 
 [[items]]
-title = "SUAT"
+title = "Shenzhen University of Advanced Technology (SUAT)"
 subtitle = "Research Intern"
 date = "May 2026 – Present"
 content = """
 Advised by **Huimin Li** and **Lichao Wu**.
 
-Research on jailbreak attacks, fuzzing methodologies, and trustworthy AI chips.
+Research interests include LLM jailbreak attacks, fuzz testing, and trustworthy AI hardware.
 """
-tags = ["Research", "Jailbreak", "Fuzzing", "AI Chip Security"]
+tags = ["Research", "LLM Security", "Fuzzing", "AI Chip Security"]
 
 [[items]]
 title = "Yafeng Yang's Research Group, NCST"
