@@ -1,4 +1,4 @@
 type = "publication"
-title = "论文"
-description = "我的研究成果列表。"
+title = "学术论文"
+description = "可解释机器学习与 AI for Science 相关研究成果。"
 source = "publications.bib"

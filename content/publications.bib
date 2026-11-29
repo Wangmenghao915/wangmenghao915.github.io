@@ -1,3 +1,42 @@
-% Wang Menghao - Publications
-% Add real BibTeX entries here when they are public.
-% This bibliography is shared by both English and Chinese pages.
+% Wang Menghao | Publications
+% Shared between English and Chinese. Use the formal issue year.
+% * marks a corresponding author; the parser removes it from copied BibTeX.
+% description / description_zh and highlights / highlights_zh are website fields.
+% Separate individual highlights with |. Do not use | within a highlight.
+% Research overviews are author-provided summaries, not verbatim abstracts.
+
+@article{wang2026precipitation,
+  title = {Interpretable {WTConv1D-BiLSTM} monthly-scale precipitation prediction model based on novel multilevel and multi-scale decomposition},
+  author = {Menghao Wang and Rui Yan and Hongrui Wang* and Ru Zhang* and Yiyang Li},
+  journal = {Atmospheric Research},
+  year = {2026},
+  month = {jul},
+  volume = {337},
+  pages = {108948},
+  doi = {10.1016/j.atmosres.2026.108948},
+  url = {https://doi.org/10.1016/j.atmosres.2026.108948},
+  keywords = {Time Series Forecasting, Signal Decomposition, Wavelet Convolution, AI4Science},
+  description = {This work develops an interpretable framework for monthly precipitation forecasting. By combining multilevel and multi-scale signal decomposition with a WTConv1D-BiLSTM predictor, it separates long-term trends, seasonal cycles and higher-frequency fluctuations, addressing nonstationarity and mixed temporal modes.},
+  description_zh = {针对月尺度降水序列中长期趋势、季节周期和高频波动相互耦合的问题，提出结合多层级、多尺度信号分解与 WTConv1D-BiLSTM 的可解释预测框架，缓解非平稳性与模态混叠。},
+  highlights = {Use multi-scale convolution, BandAttention and a physical constraint loss to separate long-term trends.|Optimize VMD parameters with CPO to refine the seasonal residual into band-limited intrinsic mode functions and reduce mode mixing.|Combine scale-matched wavelet convolution and bidirectional LSTM to model temporal dependencies, with evaluation across 30 regions in China.},
+  highlights_zh = {融合多尺度卷积、BandAttention 与物理约束损失，提取长期趋势。|采用 CPO 优化 VMD 参数，将季节残差进一步分解为带限本征模态函数，缓解模态混叠。|结合小波尺度匹配卷积与双向 LSTM 建模时序依赖，并在中国 30 个地区的数据上开展验证。},
+  selected = {true}
+}
+
+@article{wang2026causalmoe,
+  title = {A novel robust mixture-of-experts model with causal priors for interpretable water quality diagnosis},
+  author = {Menghao Wang and Yafeng Yang* and Fawen Li* and Lin Liu and Wenmei Cao},
+  journal = {Advanced Engineering Informatics},
+  year = {2026},
+  month = {apr},
+  volume = {71},
+  pages = {104267},
+  doi = {10.1016/j.aei.2025.104267},
+  url = {https://doi.org/10.1016/j.aei.2025.104267},
+  keywords = {Mixture of Experts, Causal Inference, Robustness, AI4Science},
+  description = {This work introduces a robust mixture-of-experts framework guided by causal priors for interpretable water quality diagnosis. It integrates mechanism-oriented modeling with causal expert modulation to maintain diagnostic performance under changing conditions, while identifying heterogeneous pollution drivers across countries.},
+  description_zh = {提出融合因果先验的鲁棒混合专家模型，用于复杂水环境的机理化建模与可解释水质诊断。通过因果引导的专家调制，在保持预测性能的同时增强模型鲁棒性，并识别不同国家的主导污染机制。},
+  highlights = {Embed data-derived causal structure into the mixture-of-experts architecture to align experts with underlying mechanisms.|Use causal expert modulation to improve robustness when individual expert modules degrade.|Analyze multinational water quality data to identify regional differences in pollution drivers and support interpretable environmental management.},
+  highlights_zh = {将数据驱动的因果结构引入混合专家架构，使专家建模与潜在环境机制相对应。|利用因果专家调制缓解个别专家模块退化对诊断性能的影响。|基于多国水质数据识别区域污染驱动机制差异，为可解释的环境治理提供依据。},
+  selected = {true}
+}

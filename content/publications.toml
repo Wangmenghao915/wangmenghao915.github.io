@@ -1,4 +1,4 @@
 type = "publication"
 title = "Publications"
-description = "A collection of my research work."
+description = "Research in interpretable machine learning and AI for Science."
 source = "publications.bib"
