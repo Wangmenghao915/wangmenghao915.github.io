@@ -94,4 +94,19 @@ PATH 查找机制就是：当你输入一个不带路径的命令（如 python3�
 | `python` / `python3` | 执行 Python 程序 |
 | `pip` | 安装和管理 Python 软件包 |
 | `venv` | 创建隔离的 Python 环境 |
-| `conda` | 管理环境、Python 及其他软件依赖 |
+
+
+### 创建Python虚拟环境
+Build：
+```bash
+python3 -m venv .venv
+```
+activate：
+```bash
+source .venv/bin/activate
+```
+deactivate:
+```bash
+deactivate
+```
+
