@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import MarkdownTable from '@/components/markdown/MarkdownTable';
 import {
   ArrowUpRight, BookOpen, ChevronRight, Download,
   FileCode, FileText, FolderOpen, Search,
@@ -249,7 +251,8 @@ export default function LearningNotes({ library, zh }: Props) {
               : 'An inline preview is unavailable for this file. View or download the original on GitHub.'}</p>
           ) : file.kind === 'markdown' ? (
             <div className={styles.markdown}>
-              <ReactMarkdown components={{
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+                table: MarkdownTable,
                 h1: ({ children }) => <h2>{children}</h2>,
                 h2: ({ children }) => <h3>{children}</h3>,
                 a: ({ href, children }) => {

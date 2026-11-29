@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import MarkdownTable from '@/components/markdown/MarkdownTable';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 import type { FeedPageConfig, FeedItem } from '@/types/feed';
@@ -58,7 +60,7 @@ function Category({ item, zh }: { item: FeedItem; zh: boolean }) {
 
 function Body({ content }: { content?: string }) {
   if (!content) return null;
-  return <div className="feed-markdown"><ReactMarkdown>{content}</ReactMarkdown></div>;
+  return <div className="feed-markdown"><ReactMarkdown remarkPlugins={[remarkGfm]} components={{ table: MarkdownTable }}>{content}</ReactMarkdown></div>;
 }
 
 interface Props {
