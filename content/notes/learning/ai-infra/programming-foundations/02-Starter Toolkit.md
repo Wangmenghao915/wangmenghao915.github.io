@@ -110,3 +110,68 @@ deactivate:
 deactivate
 ```
 
+## C++ 开发工具链
+
+### 从源代码到可执行文件
+
+C++ 程序通常需要经过四个构建阶段
+根据图片内容，为您整理成如下表格：
+
+| 产物文件 | 阶段 (Stage) | 职责说明 (Description) |
+| :--- | :--- | :--- |
+| `main.cpp` | **Source Code** | C++ source |
+| ↓ | | |
+| `main.ii` | **Preprocessing** | Expand headers and macros |
+| ↓ | | |
+| `main.s` | **Compilation** | Generate assembly |
+| ↓ | | |
+| `main.o` | **Assembly** | Generate object code |
+| ↓ | | |
+| `main` | **Linking** | Resolve symbols and libraries |
+| ↓ | | |
+| **Executable Program** | | *(最终可执行程序)* |
+
+*(注：为了更清晰地展示流程，将向下箭头“↓”也保留了，代表流程走向)* 
+
+如果您需要纯数据且不带箭头的格式，如下所示：
+
+| 产物文件 | 阶段 (Stage) | 职责说明 (Description) |
+| :--- | :--- | :--- |
+| `main.cpp` | Source Code | C++ source |
+| `main.ii` | Preprocessing | Expand headers and macros |
+| `main.s` | Compilation | Generate assembly |
+| `main.o` | Assembly | Generate object code |
+| `main` | Linking | Resolve symbols and libraries |
+
+①创建hello.cpp
+
+```C++
+#include <iostream>
+
+int main(){
+  std::cout<<'hello,Infra!\n',
+  return 0;
+}
+```
+②编译
+
+```bash
+g++ -std = c++17 hello.cpp -o hello
+```
+
+③中间产物
+```bash
+# Preprocessing
+g++ -E hello.cpp -o hello.ii
+
+# Compilation
+g++ -S hello.ii -o hello.s
+
+# Assembly
+g++ -c hello.s -o hello.o
+
+# Linking
+g++ hello.o -o hello
+```
+
+## GCC 与Clang
