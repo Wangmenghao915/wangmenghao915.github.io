@@ -1,0 +1,39 @@
+
+type = "card"
+title = "Education & Research Experience"
+description = "My academic journey and research experience."
+
+[[items]]
+title = "The Hong Kong University of Science and Technology (Guangzhou)"
+subtitle = "Incoming MPhil Student"
+date = "Fall 2027 (Expected)"
+tags = ["Education", "MPhil"]
+link = "https://www.hkust-gz.edu.cn/"
+
+[[items]]
+title = "North China University of Science and Technology"
+subtitle = "B.Eng. Candidate in Electronic Information Engineering"
+date = "Sep. 2023 – Jun. 2027 (Expected)"
+content = "School of Artificial Intelligence."
+tags = ["Education", "Undergraduate"]
+
+[[items]]
+title = "SUAT"
+subtitle = "Research Intern"
+date = "May 2026 – Present"
+content = """
+Advised by **Huimin Li** and **Lichao Wu**.
+
+Research on jailbreak attacks, fuzzing methodologies, and trustworthy AI chips.
+"""
+tags = ["Research", "Jailbreak", "Fuzzing", "AI Chip Security"]
+
+[[items]]
+title = "Yafeng Yang's Research Group, NCST"
+subtitle = "Undergraduate Researcher"
+content = """
+School of Science, North China University of Science and Technology.
+
+Research focus: AI for Science (AI4Science).
+"""
+tags = ["Research", "AI4Science"]
