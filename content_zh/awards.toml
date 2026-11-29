@@ -1,14 +1,64 @@
 type = "feed"
 kind = "awards"
 title = "荣誉与奖项"
-description = "学术荣誉、奖学金、竞赛奖项及其他认可。"
-empty = "暂无公开奖项记录，后续将在这里补充。"
+description = "奖学金、学术荣誉、竞赛奖项及创新训练项目。"
+empty = "暂无公开奖项记录。"
 
-# 每项荣誉使用一个 [[items]]。日期可以是 YYYY、YYYY-MM 或 YYYY-MM-DD。
-# subtitle 为颁发机构；content、link 可选。
-# [[items]]
-# title = "奖项名称"
-# subtitle = "颁发机构"
-# date = "YYYY"
-# content = "可选：奖项简介"
-# link = "https://example.com/"
+# 日期可填写年份或学年；未知日期不填写。
+# 国家级创新训练计划按项目记录，不作为竞赛获奖。
+
+# featured = true 表示在首页展示；独立荣誉页始终展示全部条目。
+
+[[items]]
+title = "本专科生国家奖学金"
+subtitle = "国家级奖学金"
+date = "2024–2025学年"
+featured = true
+
+[[items]]
+title = "三好学生"
+subtitle = "华北理工大学"
+date = "2024–2025学年"
+
+[[items]]
+title = "优秀大学生一等奖学金"
+subtitle = "华北理工大学 · 秋季学期"
+date = "2024–2025学年"
+
+[[items]]
+title = "优秀大学生二等奖学金"
+subtitle = "华北理工大学 · 春季学期"
+date = "2024–2025学年"
+
+[[items]]
+title = "三好学生"
+subtitle = "华北理工大学"
+date = "2023–2024学年"
+
+[[items]]
+title = "优秀大学生二等奖学金"
+subtitle = "华北理工大学 · 春季学期"
+date = "2023–2024学年"
+
+[[items]]
+title = "优秀竞赛标兵"
+subtitle = "华北理工大学人工智能学院"
+date = "2025"
+
+[[items]]
+title = "河北省大学生创新训练计划年会省级二等奖"
+subtitle = "省级奖项"
+
+[[items]]
+title = "河北省大学生创新训练计划年会省级三等奖"
+subtitle = "省级奖项"
+
+[[items]]
+title = "国家级大学生创新创业训练计划项目"
+subtitle = "国家级项目 · 项目编号：202410081026"
+featured = true
+
+[[items]]
+title = "国家级大学生创新创业训练计划项目"
+subtitle = "国家级项目 · 项目编号：202410081027"
+featured = true

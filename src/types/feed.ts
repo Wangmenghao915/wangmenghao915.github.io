@@ -10,6 +10,8 @@ export interface FeedItem {
   link?: string;
   source?: string;
   body?: string;
+  /** Explicitly include this award in the homepage preview. */
+  featured?: boolean;
 }
 
 export interface FeedPageConfig {

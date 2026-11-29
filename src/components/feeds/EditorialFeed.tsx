@@ -71,7 +71,12 @@ interface Props {
 export default function EditorialFeed({ config, title, limit, preview = false, embedded = false }: Props) {
   const zh = useLocaleStore(state => state.locale).startsWith('zh');
   const allItems = config.items ?? [];
-  const items = preview ? allItems.slice(0, limit ?? 5) : allItems;
+  // Only explicitly featured awards appear on the homepage.
+  // News/Notes previews and all full archive pages keep their existing behavior.
+  const previewItems = config.kind === 'awards'
+    ? allItems.filter(item => item.featured === true)
+    : allItems;
+  const items = preview ? previewItems.slice(0, limit ?? 5) : allItems;
   const Heading = preview || embedded ? 'h2' : 'h1';
   const archiveLabel = config.kind === 'news' ? (zh ? '全部动态' : 'All news')
     : config.kind === 'notes' ? (zh ? '全部笔记' : 'All notes')

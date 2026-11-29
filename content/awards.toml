@@ -1,14 +1,64 @@
 type = "feed"
 kind = "awards"
 title = "Awards & Honors"
-description = "Academic honors, scholarships, competition awards, and recognition."
+description = "Scholarships, academic honors, competition awards, and innovation training projects."
 empty = "No public award records yet."
 
-# One [[items]] per award. Dates: YYYY, YYYY-MM, or YYYY-MM-DD.
-# subtitle is the awarding organization. content and link are optional.
-# [[items]]
-# title = "Award name"
-# subtitle = "Awarding organization"
-# date = "YYYY"
-# content = "Optional award details"
-# link = "https://example.com/"
+# Dates may be calendar years or academic years; omit unknown dates.
+# National innovation training projects are listed as projects, not competition prizes.
+
+# Set featured = true to show an item on the homepage. The full archive always shows all items.
+
+[[items]]
+title = "National Scholarship for Undergraduate Students"
+subtitle = "National-level scholarship"
+date = "2024–2025"
+featured = true
+
+[[items]]
+title = "Outstanding Student Award (Three-Good Student)"
+subtitle = "North China University of Science and Technology"
+date = "2024–2025"
+
+[[items]]
+title = "First-Class Scholarship for Outstanding Undergraduates"
+subtitle = "North China University of Science and Technology · Fall semester"
+date = "2024–2025"
+
+[[items]]
+title = "Second-Class Scholarship for Outstanding Undergraduates"
+subtitle = "North China University of Science and Technology · Spring semester"
+date = "2024–2025"
+
+[[items]]
+title = "Outstanding Student Award (Three-Good Student)"
+subtitle = "North China University of Science and Technology"
+date = "2023–2024"
+
+[[items]]
+title = "Second-Class Scholarship for Outstanding Undergraduates"
+subtitle = "North China University of Science and Technology · Spring semester"
+date = "2023–2024"
+
+[[items]]
+title = "Outstanding Competition Performer Award"
+subtitle = "School of Artificial Intelligence, NCST"
+date = "2025"
+
+[[items]]
+title = "Second Prize, Undergraduate Innovation Training Program Annual Conference"
+subtitle = "Hebei Province · Provincial-level award"
+
+[[items]]
+title = "Third Prize, Undergraduate Innovation Training Program Annual Conference"
+subtitle = "Hebei Province · Provincial-level award"
+
+[[items]]
+title = "National Undergraduate Innovation and Entrepreneurship Training Program"
+subtitle = "National-level project · Project No. 202410081026"
+featured = true
+
+[[items]]
+title = "National Undergraduate Innovation and Entrepreneurship Training Program"
+subtitle = "National-level project · Project No. 202410081027"
+featured = true
