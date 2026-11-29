@@ -6,9 +6,12 @@ import { Publication } from '@/types/publication';
 import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
 import { getRuntimeI18nConfig } from '@/lib/i18n/config';
 
+import type { FeedPageConfig } from '@/types/feed';
+import { loadFeed } from '@/lib/feeds';
+
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'feed';
   title?: string;
   source?: string;
   filter?: string;
@@ -16,6 +19,7 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   items?: NewsItem[];
+  feed?: FeedPageConfig;
 }
 
 interface NewsItem {
@@ -27,7 +31,8 @@ type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
   | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
+  | { type: 'card'; id: string; config: CardPageConfig }
+  | { type: 'feed'; id: string; config: FeedPageConfig };
 
 function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
   return sections.map((section: SectionConfig) => {
@@ -47,6 +52,10 @@ function processSections(sections: SectionConfig[], locale?: string): SectionCon
           ...section,
           publications: filteredPubs.slice(0, section.limit || 5),
         };
+      }
+      case 'feed': {
+        const feed = section.source ? loadFeed(section.source, locale) : null;
+        return { ...section, feed: feed ?? undefined };
       }
       case 'list': {
         const newsData = section.source ? getTomlContent<{ news: NewsItem[] }>(section.source, locale) : null;
@@ -106,6 +115,11 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
             config: textConfig,
             content: getMarkdownContent(textConfig.source, locale),
           } as PageData;
+        }
+
+        if (pageConfig.type === 'feed') {
+          const feed = loadFeed(`${item.target}.toml`, locale);
+          return feed ? { type: 'feed', id: item.target, config: feed } as PageData : null;
         }
 
         if (pageConfig.type === 'card') {

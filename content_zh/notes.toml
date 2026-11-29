@@ -1,0 +1,18 @@
+type = "feed"
+kind = "notes"
+title = "学习笔记"
+description = "学习记录、论文阅读、技术实践与有趣的发现。"
+empty = "暂无公开笔记，新的学习记录将陆续更新。"
+
+# 每篇笔记使用一个 [[items]]。首页显示摘要，归档页可展开全文。
+# category 可选 learning, reading, discovery, technical；tags 可自由填写。
+# source 可选：指向同语言 content 目录中的 Markdown 文件，如 notes/example.md。
+# link 可选：外部文章或仓库。content 可用作摘要，支持 Markdown。
+# [[items]]
+# title = "笔记标题"
+# date = "YYYY-MM-DD"
+# category = "learning"
+# content = "简短摘要：记录学习到的知识和思考。"
+# tags = ["AI Infrastructure", "Systems"]
+# source = "notes/example.md"
+# link = "https://example.com/"

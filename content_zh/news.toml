@@ -1,7 +1,14 @@
-[[news]]
-date = "2025-11"
-content = "我们的工作被顶级期刊接收了 🎉"
+type = "feed"
+kind = "news"
+title = "动态"
+description = "论文投稿、接收、学术会议、科研进展与其他学术活动。"
+empty = "暂无公开动态，后续将在这里更新。"
 
-[[news]]
-date = "2025-09"
-content = "在某某大学开始博士学习"
+# 日期使用 YYYY-MM-DD 或 YYYY-MM；category 可选 paper, submission,
+# conference, talk, research, award, news。content 支持 Markdown。
+# 复制下方示例，去掉每行开头的 #，再填写真实内容。
+# [[items]]
+# date = "YYYY-MM-DD"
+# category = "submission"
+# content = "我的论文 **论文标题** 已投稿至会议或期刊。"
+# link = "https://example.com/"

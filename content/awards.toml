@@ -1,27 +1,14 @@
-type = "card"
-title = "Awards"
-description = "Honors and awards I have received."
+type = "feed"
+kind = "awards"
+title = "Awards & Honors"
+description = "Academic honors, scholarships, competition awards, and recognition."
+empty = "No public award records yet."
 
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2025"
-content = "Description of the award."
-
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2024"
-content = "Description of the award."
-
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2023"
-content = "Description of the award."
-
-[[items]]
-title = "Example Award"
-subtitle = "Organization"
-date = "2022"
-content = "Description of the award."
+# One [[items]] per award. Dates: YYYY, YYYY-MM, or YYYY-MM-DD.
+# subtitle is the awarding organization. content and link are optional.
+# [[items]]
+# title = "Award name"
+# subtitle = "Awarding organization"
+# date = "YYYY"
+# content = "Optional award details"
+# link = "https://example.com/"

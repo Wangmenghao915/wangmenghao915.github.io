@@ -12,9 +12,12 @@ import { Publication } from '@/types/publication';
 import { CardPageConfig, PublicationPageConfig, TextPageConfig } from '@/types/page';
 import { useLocaleStore } from '@/lib/stores/localeStore';
 
+import type { FeedPageConfig } from '@/types/feed';
+import EditorialFeed from '@/components/feeds/EditorialFeed';
+
 interface SectionConfig {
   id: string;
-  type: 'markdown' | 'publications' | 'list';
+  type: 'markdown' | 'publications' | 'list' | 'feed';
   title?: string;
   source?: string;
   filter?: string;
@@ -22,13 +25,15 @@ interface SectionConfig {
   content?: string;
   publications?: Publication[];
   items?: NewsItem[];
+  feed?: FeedPageConfig;
 }
 
 type PageData =
   | { type: 'about'; id: string; sections: SectionConfig[] }
   | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
   | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
+  | { type: 'card'; id: string; config: CardPageConfig }
+  | { type: 'feed'; id: string; config: FeedPageConfig };
 
 export interface HomePageLocaleData {
   author: SiteConfig['author'];
@@ -87,6 +92,18 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         enableOnePageMode={data.enableOnePageMode}
                       />
                     );
+                  case 'feed':
+                    // In one-page mode the full modules are rendered below, not twice.
+                    if (!section.feed || data.enableOnePageMode) return null;
+                    return (
+                      <EditorialFeed
+                        key={section.id}
+                        config={section.feed}
+                        title={section.title}
+                        limit={section.limit}
+                        preview
+                      />
+                    );
                   case 'list':
                     return (
                       <News
@@ -112,6 +129,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                   content={page.content}
                   embedded={true}
                 />
+              )}
+              {page.type === 'feed' && (
+                <EditorialFeed config={page.config} embedded />
               )}
               {page.type === 'card' && (
                 <CardPage

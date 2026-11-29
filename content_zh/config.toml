@@ -27,6 +27,27 @@ type = "page"
 target = "experience"
 href = "/experience"
 
+# 动态
+[[navigation]]
+title = "动态"
+type = "page"
+target = "news"
+href = "/news"
+
+# 笔记
+[[navigation]]
+title = "笔记"
+type = "page"
+target = "notes"
+href = "/notes"
+
+# 荣誉
+[[navigation]]
+title = "荣誉"
+type = "page"
+target = "awards"
+href = "/awards"
+
 # 个人简历
 [[navigation]]
 title = "个人简历"

@@ -1,5 +1,6 @@
 
 type = "card"
+layout = "experience"
 title = "教育与科研经历"
 description = "我的学术成长与科研探索历程。"
 

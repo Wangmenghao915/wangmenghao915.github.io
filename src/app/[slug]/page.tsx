@@ -1,3 +1,4 @@
+import { loadFeed } from '@/lib/feeds';
 import { notFound } from 'next/navigation';
 import { getPageConfig, getMarkdownContent, getBibtexContent } from '@/lib/content';
 import { getConfig } from '@/lib/config';
@@ -38,6 +39,11 @@ function loadDynamicPageData(slug: string, locale?: string): DynamicPageLocaleDa
       config: textConfig,
       content,
     };
+  }
+
+  if (pageConfig.type === 'feed') {
+    const config = loadFeed(`${slug}.toml`, locale);
+    return config ? { type: 'feed', config } : null;
   }
 
   if (pageConfig.type === 'card') {

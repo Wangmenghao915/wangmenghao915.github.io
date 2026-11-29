@@ -1,7 +1,14 @@
-[[news]]
-date = "2025-11"
-content = "Our work has been accepted by a prestigious journal 🎉"
+type = "feed"
+kind = "news"
+title = "News"
+description = "Paper submissions, acceptances, conferences, and academic updates."
+empty = "No public updates yet."
 
-[[news]]
-date = "2025-09"
-content = "Starting my PhD at the University of Example"
+# Dates: YYYY-MM-DD or YYYY-MM. Categories: paper, submission,
+# conference, talk, research, award, news. Content supports Markdown.
+# Uncomment and replace this example with a real update.
+# [[items]]
+# date = "YYYY-MM-DD"
+# category = "submission"
+# content = "Submitted **paper title** to a conference or journal."
+# link = "https://example.com/"

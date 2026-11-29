@@ -1,27 +1,14 @@
-type = "card"
-title = "奖项"
-description = "我获得的荣誉与奖项。"
+type = "feed"
+kind = "awards"
+title = "荣誉与奖项"
+description = "学术荣誉、奖学金、竞赛奖项及其他认可。"
+empty = "暂无公开奖项记录，后续将在这里补充。"
 
-[[items]]
-title = "示例奖项"
-subtitle = "颁发机构"
-date = "2025"
-content = "奖项说明。"
-
-[[items]]
-title = "示例奖项"
-subtitle = "颁发机构"
-date = "2024"
-content = "奖项说明。"
-
-[[items]]
-title = "示例奖项"
-subtitle = "颁发机构"
-date = "2023"
-content = "奖项说明。"
-
-[[items]]
-title = "示例奖项"
-subtitle = "颁发机构"
-date = "2022"
-content = "奖项说明。"
+# 每项荣誉使用一个 [[items]]。日期可以是 YYYY、YYYY-MM 或 YYYY-MM-DD。
+# subtitle 为颁发机构；content、link 可选。
+# [[items]]
+# title = "奖项名称"
+# subtitle = "颁发机构"
+# date = "YYYY"
+# content = "可选：奖项简介"
+# link = "https://example.com/"

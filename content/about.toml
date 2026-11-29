@@ -15,22 +15,22 @@ source = "bio.md"
 title = "About Me"
 
 [[sections]]
-id = "experience"
-type = "markdown"
-source = "experience.md"
-title = "Education & Research Experience"
+id = "news"
+type = "feed"
+source = "news.toml"
+title = "Recent News"
+limit = 6
 
-# Selected Publications
-# [[sections]]
-# id = "featured_publications"
-# type = "publications"
-# title = "Selected Publications"
-# filter = "selected"
-# limit = 5
+[[sections]]
+id = "notes"
+type = "feed"
+source = "notes.toml"
+title = "Notes"
+limit = 4
 
-# News
-# [[sections]]
-# id = "news"
-# type = "list"
-# title = "News"
-# source = "news.toml"
+[[sections]]
+id = "awards"
+type = "feed"
+source = "awards.toml"
+title = "Awards"
+limit = 4

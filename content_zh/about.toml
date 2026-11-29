@@ -15,22 +15,22 @@ source = "bio.md"
 title = "关于我"
 
 [[sections]]
-id = "experience"
-type = "markdown"
-source = "experience.md"
-title = "教育与科研经历"
+id = "news"
+type = "feed"
+source = "news.toml"
+title = "近期动态"
+limit = 6
 
-# 精选论文
-# [[sections]]
-# id = "featured_publications"
-# type = "publications"
-# title = "精选论文"
-# filter = "selected"
-# limit = 5
+[[sections]]
+id = "notes"
+type = "feed"
+source = "notes.toml"
+title = "学习笔记"
+limit = 4
 
-# 动态
-# [[sections]]
-# id = "news"
-# type = "list"
-# title = "动态"
-# source = "news.toml"
+[[sections]]
+id = "awards"
+type = "feed"
+source = "awards.toml"
+title = "荣誉与奖项"
+limit = 4

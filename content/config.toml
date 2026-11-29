@@ -52,6 +52,27 @@ type = "page"
 target = "experience"
 href = "/experience"
 
+# News
+[[navigation]]
+title = "News"
+type = "page"
+target = "news"
+href = "/news"
+
+# Notes
+[[navigation]]
+title = "Notes"
+type = "page"
+target = "notes"
+href = "/notes"
+
+# Awards
+[[navigation]]
+title = "Awards"
+type = "page"
+target = "awards"
+href = "/awards"
+
 # Curriculum Vitae
 [[navigation]]
 title = "CV"

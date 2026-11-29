@@ -1,0 +1,19 @@
+type = "feed"
+kind = "notes"
+title = "Notes"
+description = "Learning notes, paper readings, technical experiments, and interesting discoveries."
+empty = "No published notes yet."
+
+# One [[items]] per note. The homepage shows summaries; the archive
+# can expand full Markdown notes. Categories: learning, reading,
+# discovery, technical. Tags are optional.
+# source is optional, relative to content/, e.g. notes/example.md.
+# link is optional, for an external article or repository.
+# [[items]]
+# title = "Note title"
+# date = "YYYY-MM-DD"
+# category = "learning"
+# content = "A short summary of what I learned."
+# tags = ["AI Infrastructure", "Systems"]
+# source = "notes/example.md"
+# link = "https://example.com/"
