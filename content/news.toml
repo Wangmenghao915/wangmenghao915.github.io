@@ -17,3 +17,12 @@ empty = "No public updates yet."
 date = "2026-12-08"
 category = "research"
 content = "My undergraduate thesis proposal defense for **Design of a Small-Scale Matrix Multiplication Accelerator Based on FPGA** is scheduled for December 8, 2026. [Presentation slides (HTML)](/slides/fpga-thesis-proposal.html)."
+
+[[items]]
+date = "2026-12-12"
+category = "conference"
+content = """
+I will attend the **2nd Symposium on AI Hardware Security and Trustworthiness (SAIST 2026)** with my research group at Huawei's Xiliubeipo Village campus in Songshan Lake, Dongguan, China.
+
+The symposium is jointly organized by the Pei Dingyi Institute of Cryptography, Guangzhou University; the School of Integrated Circuits, Tsinghua University; and *Netinfo Security*.
+"""
