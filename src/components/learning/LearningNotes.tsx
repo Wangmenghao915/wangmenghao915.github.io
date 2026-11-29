@@ -58,14 +58,14 @@ function downloadFile(file: LearningFile) {
   window.setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
-function relativeFile(href: string | undefined, file: LearningFile, module: LearningModule) {
+function relativeFile(href: string | undefined, file: LearningFile, learningModule: LearningModule) {
   if (!href || /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(href)) return undefined;
   try {
     const base = `https://learning.invalid/${file.path.split('/').map(encodeURIComponent).join('/')}`;
     const resolved = new URL(href, base);
     const relative = decodeURIComponent(resolved.pathname.slice(1));
     if (resolved.origin !== 'https://learning.invalid') return undefined;
-    return module.files.find(candidate => candidate.path === relative);
+    return learningModule.files.find(candidate => candidate.path === relative);
   } catch {
     return undefined;
   }
@@ -78,24 +78,24 @@ function stripOpeningTitle(body: string) {
 
 export function LearningPreview({ library, zh }: Props) {
   const modules = library.tracks.flatMap(track =>
-    track.modules.map(module => ({ track, module })));
+    track.modules.map(learningModule => ({ track, learningModule })));
   return (
     <div className={styles.preview}>
       <div className={styles.previewLabel}>
         <BookOpen size={15} aria-hidden="true" />
         <span>{zh ? '学习笔记' : 'Learning Notes'}</span>
       </div>
-      {modules.slice(0, 3).map(({ track, module }) => {
-        const notes = module.files.filter(file => file.kind === 'markdown');
-        const visible = (notes.length ? notes : module.files).slice(0, 2);
+      {modules.slice(0, 3).map(({ track, learningModule }) => {
+        const notes = learningModule.files.filter(file => file.kind === 'markdown');
+        const visible = (notes.length ? notes : learningModule.files).slice(0, 2);
         return (
-          <div className={styles.previewModule} key={`${track.id}/${module.id}`}>
+          <div className={styles.previewModule} key={`${track.id}/${learningModule.id}`}>
             <div className={styles.previewMeta}>
               <span>{track.title}</span>
-              <span className={styles.previewCount}>{formatCounts(module.files, zh)}</span>
+              <span className={styles.previewCount}>{formatCounts(learningModule.files, zh)}</span>
             </div>
-            <h3>{module.title}</h3>
-            {module.description && <p className={styles.moduleDescription}>{module.description}</p>}
+            <h3>{learningModule.title}</h3>
+            {learningModule.description && <p className={styles.moduleDescription}>{learningModule.description}</p>}
             {visible.map(file => (
               <Link key={file.id} href={`/notes/#${file.id}`} className={styles.previewLink}>
                 <FileIcon file={file} />
@@ -114,11 +114,11 @@ export function LearningPreview({ library, zh }: Props) {
   );
 }
 
-type ReaderEntry = { track: LearningTrack; module: LearningModule; file: LearningFile };
+type ReaderEntry = { track: LearningTrack; learningModule: LearningModule; file: LearningFile };
 
 export default function LearningNotes({ library, zh }: Props) {
   const entries = useMemo<ReaderEntry[]>(() => library.tracks.flatMap(track =>
-    track.modules.flatMap(module => module.files.map(file => ({ track, module, file })))), [library]);
+    track.modules.flatMap(learningModule => learningModule.files.map(file => ({ track, learningModule, file })))), [library]);
   const [activeId, setActiveId] = useState('');
   const [query, setQuery] = useState('');
   const active = entries.find(entry => entry.file.id === activeId) ?? entries[0];
@@ -148,18 +148,18 @@ export default function LearningNotes({ library, zh }: Props) {
   if (!active) return null;
 
   const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  function matches(track: LearningTrack, module: LearningModule, file: LearningFile) {
-    const haystack = [track.title, module.title, file.title, file.path, file.summary].filter(Boolean).join(' ').toLowerCase();
+  function matches(track: LearningTrack, learningModule: LearningModule, file: LearningFile) {
+    const haystack = [track.title, learningModule.title, file.title, file.path, file.summary].filter(Boolean).join(' ').toLowerCase();
     return terms.every(term => haystack.includes(term));
   }
   const filtered = library.tracks.map(track => ({
     ...track,
-    modules: track.modules.map(module => ({
-      ...module, files: module.files.filter(file => matches(track, module, file)),
-    })).filter(module => module.files.length),
+    modules: track.modules.map(learningModule => ({
+      ...learningModule, files: learningModule.files.filter(file => matches(track, learningModule, file)),
+    })).filter(learningModule => learningModule.files.length),
   })).filter(track => track.modules.length);
 
-  const { file, module, track } = active;
+  const { file, learningModule, track } = active;
   return (
     <section className={styles.library} id="learning-notes" aria-label={zh ? '学习笔记' : 'Learning Notes'}>
       <div className={styles.libraryHeader}>
@@ -220,7 +220,7 @@ export default function LearningNotes({ library, zh }: Props) {
           <div className={styles.breadcrumb}>
             <span>{track.title}</span>
             <ChevronRight size={12} aria-hidden="true" />
-            <span>{module.title}</span>
+            <span>{learningModule.title}</span>
           </div>
           <div className={styles.readerMeta}>
             <span>{file.kind === 'markdown' ? (zh ? '学习笔记' : 'LEARNING NOTE') : (zh ? '工程源文件' : 'SOURCE FILE')}</span>
@@ -253,7 +253,7 @@ export default function LearningNotes({ library, zh }: Props) {
                 h1: ({ children }) => <h2>{children}</h2>,
                 h2: ({ children }) => <h3>{children}</h3>,
                 a: ({ href, children }) => {
-                  const target = relativeFile(href, file, module);
+                  const target = relativeFile(href, file, learningModule);
                   return target
                     ? <a href={`#${target.id}`} onClick={() => setActiveId(target.id)}>{children}</a>
                     : <a href={href}>{children}</a>;

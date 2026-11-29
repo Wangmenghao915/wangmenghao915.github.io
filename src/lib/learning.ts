@@ -133,23 +133,23 @@ export function loadLearningLibrary(locale?: string, includeBodies = true): Lear
     if (trackDescription) trackData.description = trackDescription;
     const seenModules = new Set<string>();
 
-    for (const module of track.modules ?? []) {
-      if (!safeId.test(module.id) || seenModules.has(module.id)) continue;
-      seenModules.add(module.id);
-      const root = getModuleRoot(module.directory);
+    for (const moduleConfig of track.modules ?? []) {
+      if (!safeId.test(moduleConfig.id) || seenModules.has(moduleConfig.id)) continue;
+      seenModules.add(moduleConfig.id);
+      const root = getModuleRoot(moduleConfig.directory);
       if (!root) continue;
       const files: LearningFile[] = [];
-      const metadata = new Map((module.entries ?? []).map(entry => [entry.path, entry]));
+      const metadata = new Map((moduleConfig.entries ?? []).map(entry => [entry.path, entry]));
 
       for (const relative of discover(root)) {
         const fullPath = path.join(root, relative);
         const size = fs.statSync(fullPath).size;
         const kind = /\.(?:md|markdown)$/i.test(relative) ? 'markdown' : 'source';
         const meta = metadata.get(relative);
-        const sourceUrl = makeSourceUrl(config, module.directory, relative);
+        const sourceUrl = makeSourceUrl(config, moduleConfig.directory, relative);
         // IDs are stable across language switches and unrelated file insertions.
         const suffix = createHash('sha256').update(relative).digest('hex').slice(0, 12);
-        const id = `learning-${track.id}-${module.id}-${suffix}`;
+        const id = `learning-${track.id}-${moduleConfig.id}-${suffix}`;
         let body: string | undefined;
         if (size <= MAX_PREVIEW_BYTES &&
             (kind === 'markdown' || (includeBodies && size <= remainingBytes))) {
@@ -173,11 +173,11 @@ export function loadLearningLibrary(locale?: string, includeBodies = true): Lear
       }
       if (!files.length) continue;
       const moduleData: LearningLibrary['tracks'][number]['modules'][number] = {
-        id: module.id,
-        title: localized(module.title, module.title_zh, zh) || module.id,
+        id: moduleConfig.id,
+        title: localized(moduleConfig.title, moduleConfig.title_zh, zh) || moduleConfig.id,
         files,
       };
-      const description = localized(module.description, module.description_zh, zh);
+      const description = localized(moduleConfig.description, moduleConfig.description_zh, zh);
       if (description) moduleData.description = description;
       trackData.modules.push(moduleData);
     }
