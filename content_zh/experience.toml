@@ -19,15 +19,15 @@ content = "人工智能学院"
 tags = ["教育经历", "本科"]
 
 [[items]]
-title = "SUAT"
+title = "深圳理工大学（SUAT）"
 subtitle = "科研实习生"
 date = "2026.05 – 至今"
 content = """
 导师：**Huimin Li**、**Lichao Wu**。
 
-主要研究大模型越狱攻击、模糊测试方法及 AI 芯片可信。
+主要研究方向为大语言模型越狱攻击、模糊测试及 AI 芯片可信。
 """
-tags = ["科研经历", "Jailbreak", "Fuzzing", "AI 芯片安全"]
+tags = ["科研经历", "大模型安全", "Fuzzing", "AI 芯片安全"]
 
 [[items]]
 title = "华北理工大学 · 杨亚锋课题组"
