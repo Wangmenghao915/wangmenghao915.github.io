@@ -1,0 +1,39 @@
+
+type = "card"
+title = "教育与科研经历"
+description = "我的学术成长与科研探索历程。"
+
+[[items]]
+title = "香港科技大学（广州）"
+subtitle = "Incoming MPhil Student"
+date = "2027 年秋季（预计入学）"
+tags = ["教育经历", "MPhil"]
+link = "https://www.hkust-gz.edu.cn/"
+
+[[items]]
+title = "华北理工大学"
+subtitle = "电子信息工程专业本科生"
+date = "2023.09 – 2027.06（预计毕业）"
+content = "人工智能学院"
+tags = ["教育经历", "本科"]
+
+[[items]]
+title = "SUAT"
+subtitle = "科研实习生"
+date = "2026.05 – 至今"
+content = """
+导师：**Huimin Li**、**Lichao Wu**。
+
+主要研究大模型越狱攻击、模糊测试方法及 AI 芯片可信。
+"""
+tags = ["科研经历", "Jailbreak", "Fuzzing", "AI 芯片安全"]
+
+[[items]]
+title = "华北理工大学 · 杨亚锋课题组"
+subtitle = "本科科研实习生"
+content = """
+华北理工大学理学院。
+
+研究方向：AI for Science（AI4Science）。
+"""
+tags = ["科研经历", "AI4Science"]
