@@ -1,37 +1,64 @@
-# Learning Notes / 分层学习知识库
-# Add a track or a module below to expand the library.
-# Files inside each configured directory are discovered at build time.
-# Optional [[tracks.modules.entries]] supplies bilingual metadata.
+
+# ==================================================
+# Learning Notes | Academic Knowledge Base
+# ==================================================
+
 repository_url = "https://github.com/Wangmenghao915/wangmenghao915.github.io"
 branch = "main"
+
+
+# ==================================================
+# AI Infrastructure
+# ==================================================
 
 [[tracks]]
 id = "ai-infra"
 title = "AI Infrastructure"
 title_zh = "AI 基础设施"
+
 description = "A progressive study of the systems, software, and hardware that support efficient AI computing."
 description_zh = "围绕高效 AI 计算所需的系统、软件和硬件开展持续学习。"
 
+
+# --------------------------------------------------
+# Module 01: Infra Programming Foundations
+# --------------------------------------------------
+
 [[tracks.modules]]
 id = "programming-foundations"
+
 title = "Infra Programming Foundations"
 title_zh = "Infra 编程基础"
+
 description = "Programming languages, development environments, and hands-on systems engineering."
 description_zh = "编程语言、开发环境与系统工程实践。"
+
 directory = "notes/learning/ai-infra/programming-foundations"
+
+
+# Note 01: The AI Infra Development Landscape
 
 [[tracks.modules.entries]]
 path = "01-development-landscape.md"
+
 title = "The AI Infra Development Landscape"
 title_zh = "Infra 的开发全景"
+
 summary = "Core AI infrastructure engineering questions and the roles of Shell, Python, and C/C++ in development and systems programming."
 summary_zh = "从 AI Infra 工程师关注的系统问题出发，梳理 Shell、Python 与 C/C++ 的分工及高性能系统开发思路。"
+
 language = "zh"
+
+
+# Note 02: Essential Development Toolkit
 
 [[tracks.modules.entries]]
 path = "02-Starter Toolkit.md"
+
 title = "Essential Development Toolkit"
 title_zh = "最小工具箱"
-summary = "Essential development tools, programming environments, build systems, and debugging utilities for AI infrastructure engineering."
-summary_zh = "AI Infra 工程开发所需的基础工具、编程环境、构建系统及调试工具。"
+
+summary = "An introduction to essential development tools, Linux commands, Shell execution mechanisms, compilation toolchains, debugging utilities, and environment variables for AI infrastructure engineering."
+summary_zh = "系统梳理 AI Infra 工程开发所需的基础工具、Linux 命令、Shell 执行机制、编译工具链、调试工具及环境变量。"
+
 language = "zh"
