@@ -27,3 +27,12 @@ title_zh = "Infra 的开发全景"
 summary = "Core AI infrastructure engineering questions and the roles of Shell, Python, and C/C++ in development and systems programming."
 summary_zh = "从 AI Infra 工程师关注的系统问题出发，梳理 Shell、Python 与 C/C++ 的分工及高性能系统开发思路。"
 language = "zh"
+
+
+[[tracks.modules.entries]]
+path = "content/notes/learning/ai-infra/programming-foundations/02-Starter Toolkit.md"
+title = "Essential Development Toolkit"
+title_zh = "最小工具箱"
+summary = "Essential development tools, programming environments, build systems, and debugging utilities for AI infrastructure engineering."
+summary_zh = "AI Infra 工程开发所需的基础工具、编程环境、构建系统及调试工具。"
+language = "zh"
