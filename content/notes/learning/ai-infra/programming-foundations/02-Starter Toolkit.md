@@ -131,18 +131,6 @@ C++ 程序通常需要经过四个构建阶段
 | ↓ | | |
 | **Executable Program** | | *(最终可执行程序)* |
 
-*(注：为了更清晰地展示流程，将向下箭头“↓”也保留了，代表流程走向)* 
-
-如果您需要纯数据且不带箭头的格式，如下所示：
-
-| 产物文件 | 阶段 (Stage) | 职责说明 (Description) |
-| :--- | :--- | :--- |
-| `main.cpp` | Source Code | C++ source |
-| `main.ii` | Preprocessing | Expand headers and macros |
-| `main.s` | Compilation | Generate assembly |
-| `main.o` | Assembly | Generate object code |
-| `main` | Linking | Resolve symbols and libraries |
-
 ①创建hello.cpp
 
 ```C++
@@ -174,4 +162,5 @@ g++ -c hello.s -o hello.o
 g++ hello.o -o hello
 ```
 
-## GCC 与Clang
+### GCC 与Clang
+
