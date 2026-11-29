@@ -38,12 +38,21 @@ switcher = true
 zh = "中文"
 en = "English"
 
+# About
 [[navigation]]
 title = "About"
 type = "page"
 target = "about"
 href = "/"
 
+# Education and Research Experience
+[[navigation]]
+title = "Experience"
+type = "page"
+target = "experience"
+href = "/experience"
+
+# Curriculum Vitae
 [[navigation]]
 title = "CV"
 type = "page"
