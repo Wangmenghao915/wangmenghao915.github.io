@@ -33,7 +33,81 @@ b = a
 这之中，100是一个整数对线，a是绑定到该对象的名字（Name），b被绑定到a当前所引用的对象
 Python 中的变量名不是数据对象本身，而是与对象建立绑定关系的名字。
 
-### 赋值的本质：Binding、Mutation 与 Rebinding
+## 赋值的本质：Binding、Mutation 与 Rebinding
+
+### Binding（绑定）
+
+```python
+a = [1,2,3]
+b = a
+```
+解读一下:
+执行第一行时，Python创建了一个列表对象，并将a绑定到他
+执行第二行时，Python获取a所引用的对象，再将b绑定到同一个对象。
+并没有创建第二个列表，也没有复制列表元素！
+这种多个名字引用同一个对象的现象称为 Aliasing（别名共享）。
+
+### Mutation（原地修改）
+
+```python
+a = [1,2,3]
+b = a
+
+b.append(4)
+```
+
+append()修改的是列表对象本身，而不是名字b的绑定关系
+
+因此，不管print哪一个都是输出[1,2,3,4]
+
+### Rebinding(重新绑定）
+
+```python
+a = [1,2,3]
+b = a
+
+b =[7,8]
+```
+
+最后一行创建了一个新的列表对象，并将 b 重新绑定到新对象。
+原来的 a 不受影响。
+
+## id()、is与==
+
+### 对象相同不等于对象的值相同
+
+```python
+a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+
+print(a == b)  # True
+print(a is b)  # False
+print(a is c)  # True
+```
+
+is在工程中比较典型的应用是：判断一个对象是否为None
+
+## 深入底层：CPython 的内存对象模型
+
+Cpython是一门语言的具体实现，主体由C语言编写
+
+### PyObject：Python对象的底层基础
+
+Python语言是将一切都视为对象的语言。任何一个 Python 对象（无论是整数、字符串，还是复杂的列表、类），它的最底层必定包含这两个字段。这被称为 Object Header（对象头）
+
+```c
+typedef struct {
+    Py_ssize_t ob_refcnt;       // 引用计数
+    PyTypeObject *ob_type;      // 类型指针
+} PyObject;
+```
+
+1. 内存分配：Stack（栈） Vs Heap（堆）
+C/C++ ：声明 int a = 100; 时，栈内存（Stack）上分配了 4 个字节，这 4 个字节里直接存储了二进制的 100。变量名 a 就是这块栈内存的首地址别名。
+Python 的引用语义：Python 解释器（基于 C 实现）执行 a = 100 时，会在堆内存（Heap）中分配一个完整的 C 结构体对象，用于存储数值和对象元数据。而变量名 a 则存在于命名空间（Namespace）的字典中，它是一个指向该堆内存对象的指针（Pointer）
+
+
 
 
 
