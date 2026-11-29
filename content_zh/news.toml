@@ -12,3 +12,8 @@ empty = "暂无公开动态，后续将在这里更新。"
 # category = "submission"
 # content = "我的论文 **论文标题** 已投稿至会议或期刊。"
 # link = "https://example.com/"
+
+[[items]]
+date = "2026-12-08"
+category = "research"
+content = "我的本科毕业设计 **《基于FPGA的小规模矩阵乘法加速器设计》** 将于2026年12月8日进行开题答辩。[开题汇报（HTML）](/slides/fpga-thesis-proposal.html)。"
