@@ -106,11 +106,55 @@ typedef struct {
 1. 内存分配：Stack（栈） Vs Heap（堆）
 C/C++ ：声明 int a = 100; 时，栈内存（Stack）上分配了 4 个字节，这 4 个字节里直接存储了二进制的 100。变量名 a 就是这块栈内存的首地址别名。
 Python 的引用语义：Python 解释器（基于 C 实现）执行 a = 100 时，会在堆内存（Heap）中分配一个完整的 C 结构体对象，用于存储数值和对象元数据。而变量名 a 则存在于命名空间（Namespace）的字典中，它是一个指向该堆内存对象的指针（Pointer）
+2. 指针与符号引用
+在 CPython 的底层，变量名 a 并不是直接持有数据，而是作为字典中的一个键值对（Key-Value Pair）
+Key是字符串 a
+Value 是一个C语言的指针，即内存地址
+3. Immutability 与指针重定向
+Python的基础对象，例如int，str，tuple是不可变对象（immutable Objects）
+```python
+a = 100
+addr_1 = id(a)
+print(f"1. a = 100 -> 内存地址: {addr_1}")
 
+a = 200
+addr_2 = id(a)
+print(f"2. a = 200 -> 内存地址: {addr_2}")
 
+# 会发现 addr_1 和 addr_2 不一样！
+# 说明：a 并没有修改原本 100 的内存，而是变成了指向 200 的新指针
 
+# 也就是说，可以有多个标签指向同一个对象
+b = 200
+addr_3 = id(b)
+print(f"3. b = 200 -> 内存地址: {addr_3}")
+# 因为 200 这个值相同，Python 优化机制让 b 和 a 指向了同一个内存地址
+```
 
+### sys.getsizeof()获取对象大小
 
+```python
+import sys
 
+print(sys.getsizeof(100))
+print(sys.getsizeof(3.14))
+print(sys.getsizeof([]))
+print(sys.getsizeof([1, 2, 3]))
+```
 
+Notice:sys.getsizeof() 通常只统计对象自身直接占用的空间，而不会递归统计该对象引用的所有其他对象。
+
+### Python List的内部结构
+
+```python
+latencies = [10,20,30]
+```
+
+先说一下C++ vector的内部排序
+C++ std:: vector<int>
+布局为连续排列的4字节int
+访问方式：如果你取第0个元素，C++直接拿到底层数据的起始地址，读取前4个字节就可以访问到第一个元素10（二进制）
+特点：Cache友好，数据紧凑
+
+CPython
 
