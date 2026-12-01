@@ -88,6 +88,20 @@ print(a is c)  # True
 
 is在工程中比较典型的应用是：判断一个对象是否为None
 
+### AI Infra的一个实例：Pytorch原地计算
+ ```python
+import torch
+
+x = torch.ones(3)
+y = x
+
+x.add_(2)
+
+print(y)
+# tensor([3., 3., 3.])
+# PyTorch 中许多以 _ 结尾的计算方法表示原地操作
+```
+
 ## 深入底层：CPython 的内存对象模型
 
 Cpython是一门语言的具体实现，主体由C语言编写
