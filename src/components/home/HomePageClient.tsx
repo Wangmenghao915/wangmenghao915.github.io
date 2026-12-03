@@ -112,9 +112,9 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
 
       <div className="academic-content-grid">
         <div className="academic-main-column">
+          {modules(publicationSections)}
           {!onePage && data.experience && navigation.includes('experience') &&
             <ExperiencePreview config={data.experience} zh={zh} />}
-          {modules(publicationSections)}
           {modules(otherSections)}
           {onePage && otherPages.map(page => (
             <section key={page.id} id={page.id} className="academic-module academic-full-page">

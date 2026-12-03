@@ -1,16 +1,16 @@
 /* Notes-only editorial system. Reuse the site's navy, gold and neutral tokens. */
 .preview, .library {
-  --learning-accent: #95632a;
-  --learning-rule: #cf9c59;
-  --learning-soft: #f7f6f2;
-  --learning-paper: var(--background);
+  --learning-accent: var(--academic-link);
+  --learning-rule: var(--academic-rule);
+  --learning-soft: var(--academic-soft);
+  --learning-paper: var(--academic-surface);
   --learning-border: var(--neutral-200);
   --learning-serif: var(--font-serif), "Noto Serif CJK SC", "Songti SC", SimSun, serif;
   min-width: 0;
 }
 :global(.dark) .preview, :global(.dark) .library {
-  --learning-accent: #e4b976;
-  --learning-rule: #c79856;
+  --learning-accent: var(--academic-link);
+  --learning-rule: var(--academic-rule);
   --learning-soft: var(--neutral-100);
 }
 .entryNumber {

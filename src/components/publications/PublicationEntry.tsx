@@ -69,11 +69,17 @@ export default function PublicationEntry({
     <article
       id={compact ? undefined : publicationAnchor(pub)}
       className={compact
-        ? 'feed-news-row'
+        ? 'feed-news-row academic-paper-row'
         : 'py-6 border-b border-neutral-200 scroll-mt-28'}
     >
       {compact && <time className="feed-date" dateTime={String(pub.year)}>{pub.year}</time>}
       <div className={compact ? 'min-w-0 space-y-1.5' : 'min-w-0 space-y-3'}>
+        {compact && (venue || firstAuthor) && (
+          <div className="academic-paper-meta">
+            {venue && <span className="academic-paper-venue">{venue}</span>}
+            {firstAuthor && <span className="academic-paper-role">{zh ? '第一作者' : 'First author'}</span>}
+          </div>
+        )}
         {!compact && (
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <span className="feed-category feed-category-research">
@@ -107,7 +113,7 @@ export default function PublicationEntry({
         </p>
 
         <div className="space-y-1">
-          {venue && <p className="text-sm font-medium italic text-primary">{venue}</p>}
+          {!compact && venue && <p className="text-sm font-medium italic text-primary">{venue}</p>}
           {!compact && <p className="text-xs text-neutral-500 tabular-nums">{citationMeta}</p>}
         </div>
 

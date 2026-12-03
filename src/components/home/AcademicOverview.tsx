@@ -26,7 +26,7 @@ export function ResearchFocus({ sidebar, interests, zh }: { sidebar?: SidebarCon
         {groups.length > 0 ? groups.map((group, index) => {
           const Icon = groupIcons[group.icon ?? 'book'] ?? BookOpen;
           return (
-            <article key={index} className="academic-research-card">
+            <article key={index} className="academic-research-card" data-field={group.icon ?? 'book'}>
               <div className="academic-research-icon"><Icon size={24} strokeWidth={1.6} aria-hidden="true" /></div>
               <div className="academic-research-copy">
                 <h3>{group.title}</h3>
