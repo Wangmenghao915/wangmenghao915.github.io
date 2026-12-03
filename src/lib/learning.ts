@@ -6,6 +6,7 @@ import type { LearningFile, LearningLibrary } from '@/types/learning';
 
 interface EntryMetadata {
   path: string;
+  anchor_suffix?: string;
   title?: string;
   title_zh?: string;
   summary?: string;
@@ -148,7 +149,10 @@ export function loadLearningLibrary(locale?: string, includeBodies = true): Lear
         const meta = metadata.get(relative);
         const sourceUrl = makeSourceUrl(config, moduleConfig.directory, relative);
         // IDs are stable across language switches and unrelated file insertions.
-        const suffix = createHash('sha256').update(relative).digest('hex').slice(0, 12);
+        const configuredSuffix = meta?.anchor_suffix;
+        const suffix = configuredSuffix && /^[a-f0-9]{12}$/.test(configuredSuffix)
+          ? configuredSuffix
+          : createHash('sha256').update(relative).digest('hex').slice(0, 12);
         const id = `learning-${track.id}-${moduleConfig.id}-${suffix}`;
         let body: string | undefined;
         if (size <= MAX_PREVIEW_BYTES &&

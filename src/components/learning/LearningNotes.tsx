@@ -6,8 +6,8 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import MarkdownTable from '@/components/markdown/MarkdownTable';
 import {
-  ArrowUpRight, BookOpen, ChevronRight, Download,
-  FileCode, FileText, FolderOpen, Search,
+  ArrowUpRight, ArrowLeft, ArrowRight, BookOpen, ChevronRight, Download,
+  FileCode, FolderOpen, Search,
 } from 'lucide-react';
 import type { LearningFile, LearningLibrary, LearningModule, LearningTrack } from '@/types/learning';
 import styles from './LearningNotes.module.css';
@@ -26,10 +26,8 @@ function formatCounts(files: LearningFile[], zh: boolean) {
   return parts.join(' · ');
 }
 
-function FileIcon({ file, size = 15 }: { file: LearningFile; size?: number }) {
-  return file.kind === 'markdown'
-    ? <FileText size={size} strokeWidth={1.65} aria-hidden="true" />
-    : <FileCode size={size} strokeWidth={1.65} aria-hidden="true" />;
+function ordinal(index: number) {
+  return String(index + 1).padStart(2, '0');
 }
 
 function groupByDirectory(files: LearningFile[]) {
@@ -81,6 +79,7 @@ function stripOpeningTitle(body: string) {
 export function LearningPreview({ library, zh }: Props) {
   const modules = library.tracks.flatMap(track =>
     track.modules.map(learningModule => ({ track, learningModule })));
+  const allFiles = modules.flatMap(({ learningModule }) => learningModule.files);
   return (
     <div className={styles.preview}>
       <div className={styles.previewLabel}>
@@ -100,7 +99,7 @@ export function LearningPreview({ library, zh }: Props) {
             {learningModule.description && <p className={styles.moduleDescription}>{learningModule.description}</p>}
             {visible.map(file => (
               <Link key={file.id} href={`/notes/#${file.id}`} className={styles.previewLink}>
-                <FileIcon file={file} />
+                <span className={styles.entryNumber} aria-hidden="true">{ordinal(allFiles.findIndex(entry => entry.id === file.id))}</span>
                 <span>{file.title}</span>
                 <ArrowUpRight size={13} className={styles.previewArrow} aria-hidden="true" />
               </Link>
@@ -162,17 +161,32 @@ export default function LearningNotes({ library, zh }: Props) {
   })).filter(track => track.modules.length);
 
   const { file, learningModule, track } = active;
+  const currentIndex = entries.findIndex(entry => entry.file.id === file.id);
+  const previous = entries[currentIndex - 1];
+  const next = entries[currentIndex + 1];
+  const moduleTotal = library.tracks.reduce((total, item) => total + item.modules.length, 0);
+  const matchingCount = filtered.reduce((total, item) =>
+    total + item.modules.reduce((count, module) => count + module.files.length, 0), 0);
   return (
     <section className={styles.library} id="learning-notes" aria-label={zh ? '学习笔记' : 'Learning Notes'}>
       <div className={styles.libraryHeader}>
-        <h2>{zh ? '学习笔记' : 'Learning Notes'}</h2>
-        <p>{zh ? '分层组织的学习记录、技术笔记与工程实践。' : 'A structured record of learning, technical notes, and engineering practice.'}</p>
+        <div>
+          <div className={styles.eyebrow}>{zh ? '学术知识库' : 'Academic knowledge base'}</div>
+          <h2>{zh ? '学习笔记' : 'Learning Notes'}</h2>
+          <p>{zh ? '分层组织的学习记录、技术笔记与工程实践。' : 'A structured record of learning, technical notes, and engineering practice.'}</p>
+        </div>
+        <div className={styles.libraryStats} aria-label={zh ? '知识库概览' : 'Library overview'}>
+          <div><strong>{library.tracks.length}</strong><span>{zh ? '研究方向' : 'Tracks'}</span></div>
+          <div><strong>{moduleTotal}</strong><span>{zh ? '学习模块' : 'Modules'}</span></div>
+          <div><strong>{entries.length}</strong><span>{zh ? '文档' : 'Files'}</span></div>
+        </div>
       </div>
       <div className={styles.layout}>
         <nav className={styles.index} aria-label={zh ? '学习目录' : 'Learning index'}>
           <div className={styles.indexHeading}>
             <BookOpen size={15} aria-hidden="true" />
-            <span>{zh ? '学习目录' : 'Learning index'}</span>
+            <span>{zh ? '学习目录' : 'Contents'}</span>
+            <span className={styles.indexTotal}>{entries.length}</span>
           </div>
           <label className={styles.search}>
             <Search size={15} aria-hidden="true" />
@@ -180,9 +194,12 @@ export default function LearningNotes({ library, zh }: Props) {
               aria-label={zh ? '检索笔记或文件' : 'Search notes or files'}
               placeholder={zh ? '检索笔记…' : 'Find a note…'} />
           </label>
+          {terms.length > 0 && <p className={styles.searchStatus} role="status">
+            {zh ? `${matchingCount} 个匹配结果` : `${matchingCount} matching ${matchingCount === 1 ? 'file' : 'files'}`}
+          </p>}
           {filtered.map(t => (
             <div key={t.id} className={styles.track}>
-              <h3>{t.title}</h3>
+              <h3><span className={styles.entryNumber}>{ordinal(library.tracks.findIndex(item => item.id === t.id))}</span>{t.title}</h3>
               {t.modules.map(m => (
                 <details key={m.id} className={styles.module} open>
                   <summary>
@@ -204,7 +221,7 @@ export default function LearningNotes({ library, zh }: Props) {
                           className={`${styles.fileLink} ${f.id === file.id ? styles.active : ''}`}
                           aria-current={f.id === file.id ? 'location' : undefined}
                           onClick={() => setActiveId(f.id)}>
-                          <FileIcon file={f} size={14} />
+                          <span className={styles.entryNumber} aria-hidden="true">{ordinal(entries.findIndex(entry => entry.file.id === f.id))}</span>
                           <span>{f.title}</span>
                         </a>
                       ))}
@@ -224,37 +241,43 @@ export default function LearningNotes({ library, zh }: Props) {
             <ChevronRight size={12} aria-hidden="true" />
             <span>{learningModule.title}</span>
           </div>
-          <div className={styles.readerMeta}>
-            <span>{file.kind === 'markdown' ? (zh ? '学习笔记' : 'LEARNING NOTE') : (zh ? '工程源文件' : 'SOURCE FILE')}</span>
-            {file.language === 'zh' && !zh && <span>Chinese original</span>}
-            {file.language === 'en' && zh && <span>英文原文</span>}
-            <span>{fileSize(file.size)}</span>
-          </div>
-          <h3 className={styles.readerTitle}>{file.title}</h3>
-          {file.summary && <p className={styles.readerSummary}>{file.summary}</p>}
-          <div className={styles.readerActions}>
-            {file.sourceUrl && (
-              <a href={file.sourceUrl} target="_blank" rel="noopener noreferrer">
-                {zh ? 'GitHub 源文件' : 'View on GitHub'}<ArrowUpRight size={13} aria-hidden="true" />
-              </a>
-            )}
-            {file.body !== undefined && (
-              <button type="button" onClick={() => downloadFile(file)}>
-                <Download size={14} aria-hidden="true" />{zh ? '下载原文件' : 'Download source'}
-              </button>
-            )}
-          </div>
+          <header className={styles.articleHeader}>
+            <div className={styles.readerMeta}>
+              <span>{ordinal(currentIndex)} / {String(entries.length).padStart(2, '0')}</span>
+              <span>{file.kind === 'markdown' ? (zh ? '学习笔记' : 'LEARNING NOTE') : (zh ? '工程源文件' : 'SOURCE FILE')}</span>
+              {file.language === 'zh' && !zh && <span>Chinese original</span>}
+              {file.language === 'en' && zh && <span>英文原文</span>}
+              <span>{fileSize(file.size)}</span>
+            </div>
+            <h3 className={styles.readerTitle}>{file.title}</h3>
+            {file.summary && <p className={styles.readerSummary}>{file.summary}</p>}
+            <div className={styles.readerActions}>
+              {file.sourceUrl && (
+                <a href={file.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {zh ? 'GitHub 源文件' : 'View on GitHub'}<ArrowUpRight size={13} aria-hidden="true" />
+                </a>
+              )}
+              {file.body !== undefined && (
+                <button type="button" onClick={() => downloadFile(file)}>
+                  <Download size={14} aria-hidden="true" />{zh ? '下载原文件' : 'Download source'}
+                </button>
+              )}
+            </div>
+          </header>
 
           {file.body === undefined ? (
             <p className={styles.largeFile}>{zh
               ? '此文件暂不提供站内预览，请通过 GitHub 查看或下载原文件。'
               : 'An inline preview is unavailable for this file. View or download the original on GitHub.'}</p>
           ) : file.kind === 'markdown' ? (
-            <div className={styles.markdown}>
+            <div className={styles.markdown} lang={file.language === 'zh' ? 'zh' : file.language === 'en' ? 'en' : undefined}>
               <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
                 table: MarkdownTable,
-                h1: ({ children }) => <h2>{children}</h2>,
-                h2: ({ children }) => <h3>{children}</h3>,
+                h1: ({ children }) => <h4 className={styles.majorHeading}>{children}</h4>,
+                h2: ({ children }) => <h4 className={styles.sectionHeading}>{children}</h4>,
+                h3: ({ children }) => <h5>{children}</h5>,
+                h4: ({ children }) => <h6>{children}</h6>,
+                h5: ({ children }) => <h6>{children}</h6>,
                 a: ({ href, children }) => {
                   const target = relativeFile(href, file, learningModule);
                   return target
@@ -269,6 +292,16 @@ export default function LearningNotes({ library, zh }: Props) {
               <pre><code>{file.body}</code></pre>
             </div>
           )}
+          <nav className={styles.articleNavigation} aria-label={zh ? '笔记翻页' : 'Note navigation'}>
+            {previous ? <a href={`#${previous.file.id}`} onClick={() => setActiveId(previous.file.id)}>
+              <span><ArrowLeft size={14} aria-hidden="true" />{zh ? '上一篇' : 'Previous note'}</span>
+              <strong>{previous.file.title}</strong>
+            </a> : <span />}
+            {next ? <a href={`#${next.file.id}`} onClick={() => setActiveId(next.file.id)}>
+              <span>{zh ? '下一篇' : 'Next note'}<ArrowRight size={14} aria-hidden="true" /></span>
+              <strong>{next.file.title}</strong>
+            </a> : <span />}
+          </nav>
         </article>
       </div>
     </section>
