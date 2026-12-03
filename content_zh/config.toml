@@ -22,7 +22,7 @@ href = "/"
 
 # 教育与科研经历
 [[navigation]]
-title = "教育与科研经历"
+title = "学术经历"
 type = "page"
 target = "experience"
 href = "/experience"
@@ -57,7 +57,7 @@ href = "/awards"
 
 # 个人简历
 [[navigation]]
-title = "个人简历"
+title = "简历"
 type = "page"
 target = "cv"
 href = "/cv"

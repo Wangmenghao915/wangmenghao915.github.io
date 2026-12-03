@@ -166,32 +166,32 @@ export default function Navigation({
             animate={{ y: 0 }}
             transition={{ duration: 0.6 }}
             className={cn(
-              'transition-all duration-300 ease-out',
+              'transition-all duration-300 ease-out border-b border-neutral-200',
               scrolled
-                ? 'bg-background/80 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg'
-                : 'bg-transparent'
+                ? 'bg-background/95 backdrop-blur-xl'
+                : 'bg-background'
             )}
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="academic-nav-inner">
               <div className="flex justify-between items-center h-16 lg:h-20">
                 <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.99 }}
                   className="flex-shrink-0"
                 >
                   <Link
                     href="/"
-                    className="text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent transition-colors duration-200"
+                    className="academic-nav-brand text-xl lg:text-2xl font-serif font-semibold text-primary hover:text-accent-dark transition-colors duration-200"
                   >
                     {effectiveSiteTitle}
                   </Link>
                 </motion.div>
 
                 <div className="hidden lg:block">
-                  <div className="ml-10 flex items-center space-x-3">
+                  <div className="ml-4 flex items-center gap-2">
                     <div
                       ref={navContainerRef}
-                      className="relative flex items-baseline space-x-1"
+                      className="academic-nav-links relative flex items-baseline gap-0.5"
                       onMouseLeave={() => setHoveredHref(null)}
                     >
                       {indicatorStyle && (
@@ -225,11 +225,12 @@ export default function Navigation({
                             key={item.target}
                             href={href}
                             data-nav-href={href}
+                            aria-current={isActive ? 'page' : undefined}
                             prefetch={true}
                             onClick={() => enableOnePageMode && setActiveHash(`#${item.target}`)}
                             onMouseEnter={() => setHoveredHref(href)}
                             className={cn(
-                              'relative px-3 py-2 text-sm font-medium rounded-lg transition-colors duration-150',
+                              'relative px-2.5 py-2 text-sm font-medium rounded-md whitespace-nowrap transition-colors duration-150',
                               isActive
                                 ? 'text-primary'
                                 : hoveredHref === href
@@ -276,7 +277,7 @@ export default function Navigation({
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.3 }}
-                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200/50 shadow-lg"
+                  className="lg:hidden bg-background/95 backdrop-blur-xl border-b border-neutral-200"
                 >
                   <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
                     {effectiveItems.map((item, index) => {
@@ -300,6 +301,7 @@ export default function Navigation({
                           <Disclosure.Button
                             as={Link}
                             href={href}
+                            aria-current={isActive ? 'page' : undefined}
                             prefetch={true}
                             onClick={() => enableOnePageMode && setActiveHash(item.href === '/' ? '' : `#${item.target}`)}
                             className={cn(

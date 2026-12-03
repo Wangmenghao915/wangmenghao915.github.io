@@ -18,13 +18,14 @@ title = "About Me"
 id = "news"
 type = "feed"
 source = "news.toml"
-title = "Recent News"
+title = "News & updates"
 limit = 6
 
 [[sections]]
 id = "publications"
 type = "publications"
-title = "Publications"
+title = "Selected publications"
+filter = "selected"
 limit = 5
 
 [[sections]]

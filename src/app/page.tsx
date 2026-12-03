@@ -162,6 +162,7 @@ function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
     sidebar,
     sidebarStats,
     sidebarNavigation,
+    experience: getPageConfig<CardPageConfig>('experience', locale) ?? undefined,
     pagesToShow,
   };
 }
